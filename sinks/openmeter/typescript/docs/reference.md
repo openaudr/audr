@@ -148,8 +148,7 @@ becomes part of one `BatchResult`.
 ### Validation responses
 
 OpenMeter validates a batch request as a unit and answers `400` with RFC 7807 Problem
-Details, naming offending indices either in `extensions.validationErrors` (with `field` such
-as `0.subject` or `/0/subject`) or in `detail` (such as `Error at "/1/subject": ...`).
+Details whose `detail` names offending indices (`Error at "/1/subject": ...`).
 
 The sink acts on a `400` only when every named index falls inside the request. Details are
 rebuilt exclusively from allowlisted CloudEvents field names (`specversion`, `id`, `source`,

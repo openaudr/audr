@@ -41,7 +41,7 @@ describe('OpenMeterSink requests', () => {
     expect(call?.headers).toEqual({
       Accept: 'application/json',
       Authorization: `Bearer ${API_KEY}`,
-      'Content-Type': 'application/cloudevents-batch+json;charset=UTF-8',
+      'Content-Type': 'application/cloudevents-batch+json',
       'User-Agent': `audr-sink-openmeter/${VERSION} (typescript)`,
     });
     expect(call?.events).toHaveLength(1);
@@ -58,6 +58,14 @@ describe('OpenMeterSink requests', () => {
     expect(event?.data.usage__llm__output_tokens).toBe(300);
     expect(event?.data.attribution__subscription_id).toBe('sub_99');
     expect(event?.data.attribution__labels__region).toBe('us');
+  });
+
+  it('sends bare application/cloudevents-batch+json Content-Type without parameters', async () => {
+    const { fetch, calls } = fakeFetch(ok);
+
+    await makeSink({ fetch }).deliver([record()]);
+
+    expect(calls[0]?.headers['Content-Type']).toBe('application/cloudevents-batch+json');
   });
 
   it('maps subject from any configured attribution field including labels.<key>', async () => {

@@ -79,23 +79,6 @@ export function respond(
   return new Response(text, { status, headers });
 }
 
-/** An OpenMeter `400` Problem Details response using `extensions.validationErrors`. */
-export function validationExtensions(...fields: string[]): Response {
-  return respond(
-    400,
-    {
-      type: 'about:blank',
-      title: 'Bad Request',
-      status: 400,
-      detail: 'validation error',
-      extensions: {
-        validationErrors: fields.map((field) => ({ field, message: 'invalid' })),
-      },
-    },
-    { 'Content-Type': 'application/problem+json' },
-  );
-}
-
 /** An OpenMeter `400` Problem Details response using kin-openapi `Error at "/..."` paths. */
 export function problemDetail(...paths: string[]): Response {
   const detail = paths.map((path) => `Error at "${path}": invalid value`).join('; ');

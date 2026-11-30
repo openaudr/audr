@@ -25,7 +25,7 @@ if (request?.url !== 'https://openmeter.example.test/api/v1/events') {
   throw new Error('batch did not reach the events endpoint');
 }
 if (request.headers.Authorization !== 'Bearer test_key') throw new Error('key was not sent');
-if (request.headers['Content-Type'] !== 'application/cloudevents-batch+json;charset=UTF-8') {
+if (request.headers['Content-Type'] !== 'application/cloudevents-batch+json') {
   throw new Error('unexpected content type');
 }
 const [event] = request.events;

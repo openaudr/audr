@@ -8,7 +8,6 @@ import {
   recordingLogger,
   records,
   respond,
-  validationExtensions,
 } from './helpers.js';
 
 const ok = (): Response => respond(204);
@@ -53,22 +52,6 @@ describe('OpenMeterSink responses', () => {
     },
   );
 
-  it('rejects events named in 400 Problem Details extensions and resends survivors', async () => {
-    const batch = records(3);
-    const { fetch, calls } = fakeFetch((_call, index) =>
-      index === 0 ? validationExtensions('1.subject') : ok(),
-    );
-
-    const result = await makeSink({ fetch }).deliver(batch);
-
-    expect(calls).toHaveLength(2);
-    expect(calls[1]?.events.map((e) => e.id)).toEqual([batch[0]?.record_id, batch[2]?.record_id]);
-    expect(result).toEqual({
-      outcome: 'accepted',
-      rejected: [{ recordId: batch[1]!.record_id, detail: 'invalid_event:subject' }],
-    });
-  });
-
   it('rejects events named in 400 kin-openapi detail string and resends survivors', async () => {
     const batch = records(3);
     const { fetch, calls } = fakeFetch((_call, index) =>
@@ -100,7 +83,7 @@ describe('OpenMeterSink responses', () => {
 
   it('bounds 400 salvage passes to three resends and reports survivors unknown', async () => {
     const batch = records(5);
-    const { fetch, calls } = fakeFetch(() => validationExtensions('0.subject'));
+    const { fetch, calls } = fakeFetch(() => problemDetail('/0/subject'));
 
     const result = await makeSink({ fetch }).deliver(batch);
 

@@ -29,7 +29,7 @@ import { VERSION } from './version.js';
 const MAX_EVENTS_PER_REQUEST = 100;
 /** `400` responses acted on per request before the events still unsettled are given up. */
 const MAX_SALVAGE_PASSES = 3;
-const CONTENT_TYPE = 'application/cloudevents-batch+json;charset=UTF-8';
+const CONTENT_TYPE = 'application/cloudevents-batch+json';
 const USER_AGENT = `audr-sink-openmeter/${VERSION} (typescript)`;
 const SILENT: Logger = { warn: () => undefined, error: () => undefined };
 const SAFE_NAME = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;

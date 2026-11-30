@@ -30,36 +30,14 @@ describe('classifyStatus', () => {
 });
 
 describe('parseValidationErrors', () => {
-  it('parses RFC 7807 extensions.validationErrors with dot and pointer paths', () => {
-    const body = {
-      type: 'about:blank',
-      status: 400,
-      extensions: {
-        validationErrors: [
-          { field: '2.subject', message: 'secret value must not leak' },
-          { field: '/0/time', message: 'invalid rfc3339' },
-          { field: '0.id', message: 'duplicate index keeps first field' },
-          { field: '1.data.tokens', message: 'nested data' },
-          { field: '3.unknownField', message: 'maps to generic detail' },
-        ],
-      },
-    };
-
-    expect(parseValidationErrors(body, 4)).toEqual([
-      { index: 0, detail: 'invalid_event:time' },
-      { index: 1, detail: 'invalid_event:data' },
-      { index: 2, detail: 'invalid_event:subject' },
-      { index: 3, detail: 'invalid_event' },
-    ]);
-  });
-
   it('parses kin-openapi detail strings naming array indices', () => {
     const body = {
       type: 'about:blank',
+      title: 'Bad Request',
       status: 400,
       detail:
-        'Error at "/2/subject": must be string; Error at "/0/source": minLength; ' +
-        'Error at "/0/id": ignored second; Error at "/1/custom": unknown',
+        'request body has an error: doesn\'t match schema: Error at "/2/subject": property "subject" is missing; ' +
+        'Error at "/0/source": minLength; Error at "/0/id": ignored second; Error at "/1/custom": unknown',
     };
 
     expect(parseValidationErrors(body, 3)).toEqual([
@@ -74,21 +52,16 @@ describe('parseValidationErrors', () => {
     expect(parseValidationErrors('bad request', 2)).toBeUndefined();
     expect(parseValidationErrors({ detail: 'generic failure' }, 2)).toBeUndefined();
     expect(parseValidationErrors({ detail: 'Error at "/2/subject": oob' }, 2)).toBeUndefined();
-    expect(parseValidationErrors({ extensions: { validationErrors: [] } }, 2)).toBeUndefined();
     expect(
       parseValidationErrors(
-        { extensions: { validationErrors: [{ field: '2.subject', message: 'oob' }] } },
+        {
+          type: 'about:blank',
+          title: 'Bad Request',
+          status: 400,
+          detail: 'invalid content type: application/cloudevents-batch+json;charset=UTF-8',
+        },
         2,
       ),
-    ).toBeUndefined();
-    expect(
-      parseValidationErrors(
-        { extensions: { validationErrors: [{ field: 'subject', message: 'no index' }] } },
-        2,
-      ),
-    ).toBeUndefined();
-    expect(
-      parseValidationErrors({ extensions: { validationErrors: ['not-object'] } }, 2),
     ).toBeUndefined();
   });
 });

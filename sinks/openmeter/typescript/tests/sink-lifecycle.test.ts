@@ -8,12 +8,12 @@ import {
   fakeFetch,
   hangingFetch,
   makeSink,
+  problemDetail,
   record,
   recordingLogger,
   records,
   respond,
   settle,
-  validationExtensions,
 } from './helpers.js';
 
 const ok = (): Response => respond(204);
@@ -203,7 +203,7 @@ describe('OpenMeterSink lifecycle', () => {
       const batch = records(3);
       const logger = recordingLogger();
       const { fetch } = fakeFetch((_call, index) =>
-        index === 0 ? validationExtensions('0.subject') : brokenResponse(),
+        index === 0 ? problemDetail('/0/subject') : brokenResponse(),
       );
 
       const result = await makeSink({ fetch, logger }).deliver(batch);
