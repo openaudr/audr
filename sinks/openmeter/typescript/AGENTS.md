@@ -19,23 +19,23 @@ Examples must stub `fetch` and run without credentials or network access.
 
 ## Rules
 
-1. `apiKey` is always required (`OPENMETER_API_KEY`). Explicit options take precedence over
-   `OPENMETER_API_KEY` and `OPENMETER_API_URL`. The key is sent only as a bearer token in
-   the `Authorization` header to the validated endpoint, and redirects are never followed.
-   `http:` URLs are rejected unless `allowInsecureHttp: true` is set for a self-hosted
-   OpenMeter instance.
-2. `eventType` (default `'audr.record'`), `subjectField` (default `'account_id'`) and
-   optional `source` are validated at construction. `subjectField` selects one attribution
-   field (`account_id`, `subscription_id`, `user_id`, `feature_id` or `labels.<key>`); a
-   record missing that value is rejected with `missing_subject` and never sent. Return a
-   record carrying `corrects` as rejected with `unsupported_correction`: OpenMeter ingestion
-   is append-only.
+1. `apiKey` is optional (`OPENMETER_API_KEY`): omit it for an unauthenticated self-hosted
+   OpenMeter server, and omit the `Authorization` header when no key is configured. Explicit
+   options take precedence over `OPENMETER_API_KEY` and `OPENMETER_API_URL`. When set, the key
+   is sent only as a bearer token in the `Authorization` header to the validated endpoint, and
+   redirects are never followed. `http:` URLs are rejected unless `allowInsecureHttp: true` is
+   set for a self-hosted OpenMeter instance.
+2. `eventType` (default `'audr.record'`), `subjectField` (default `'account_id'`) and `source`
+   (default `'audr'`, validated as an RFC 3986 URI-reference) are validated at construction.
+   `subjectField` selects one attribution field (`account_id`, `subscription_id`, `user_id`,
+   `feature_id` or `labels.<key>`); a record missing that value is rejected with
+   `missing_subject` and never sent. Return a record carrying `corrects` as rejected with
+   `unsupported_correction`: OpenMeter ingestion is append-only.
 3. Each record becomes one CloudEvents 1.0 object (`specversion: '1.0'`) inside an
-   `application/cloudevents-batch+json` array: `id` is `record_id`, `source` is the
-   configured `source` or the record's `emitter.name` (fallback `'audr'`), `type` is
-   `eventType`, `subject` is the extracted attribution value, `time` is `timing.event_time`
-   in UTC, and `data` is the flattened record. Serialize each request body once and resend
-   identical bytes on retry.
+   `application/cloudevents-batch+json` array: `id` is `record_id`, `source` is the configured
+   `source` (default `'audr'`), `type` is `eventType`, `subject` is the extracted attribution
+   value, `time` is `timing.event_time` in UTC, and `data` is the flattened record. Serialize
+   each request body once and resend identical bytes on retry.
 4. Send one CloudEvent per record. Do not fan a record out to several events or invent
    event IDs. `preflight` collapses identical records and rejects differing ones that share
    a `record_id` (`duplicate_record_id`).

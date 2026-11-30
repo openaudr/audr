@@ -38,9 +38,19 @@ describe('resolveCredentials', () => {
     });
   });
 
-  it('throws when apiKey is missing or invalid', () => {
-    expect(() => resolveCredentials({}, {})).toThrow(ConfigurationError);
+  it('omits authorization when neither apiKey nor OPENMETER_API_KEY is set', () => {
+    const creds = resolveCredentials({}, {});
+
+    expect(creds).toEqual({
+      endpoint: `${DEFAULT_API_URL}/api/v1/events`,
+      authorization: undefined,
+    });
+    expect(Object.isFrozen(creds)).toBe(true);
+  });
+
+  it('throws when apiKey is explicitly empty or invalid', () => {
     expect(() => resolveCredentials({ apiKey: '' }, {})).toThrow(ConfigurationError);
+    expect(() => resolveCredentials({}, { OPENMETER_API_KEY: '' })).toThrow(ConfigurationError);
     expect(() => resolveCredentials({ apiKey: 'key with space' }, {})).toThrow(ConfigurationError);
     expect(() => resolveCredentials({ apiKey: 'key\r\ninjected' }, {})).toThrow(ConfigurationError);
     expect(() => resolveCredentials({ apiKey: 'non-ascii-é' }, {})).toThrow(ConfigurationError);

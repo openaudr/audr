@@ -10,7 +10,6 @@ import {
   isSource,
   isSubjectField,
   pointer,
-  resolveSource,
 } from '../src/event.js';
 
 describe('createEvent', () => {
@@ -95,14 +94,32 @@ describe('validators and extractors', () => {
     expect(isEventType(123)).toBe(false);
   });
 
-  it('validates source URI-reference', () => {
+  it('validates source URI-reference against RFC 3986 and Go net/url.Parse rules', () => {
+    expect(DEFAULT_SOURCE).toBe('audr');
     expect(isSource('audr')).toBe(true);
     expect(isSource('@audr/openrouter')).toBe(true);
     expect(isSource('urn:openaudr:gateway')).toBe(true);
     expect(isSource('https://api.example.test/agents')).toBe(true);
+    expect(isSource('/services/billing')).toBe(true);
+    expect(isSource('./a:b')).toBe(true);
+    expect(isSource('a%20b')).toBe(true);
+    expect(isSource('http://[::1]:8080/v1')).toBe(true);
+    expect(isSource('//example.test/path')).toBe(true);
     expect(isSource('')).toBe(false);
     expect(isSource('my service')).toBe(false);
     expect(isSource('bad\x00source')).toBe(false);
+    expect(isSource(':missing-scheme')).toBe(false);
+    expect(isSource('://missing-scheme')).toBe(false);
+    expect(isSource('1abc:foo')).toBe(false);
+    expect(isSource('a_b:c')).toBe(false);
+    expect(isSource('100%')).toBe(false);
+    expect(isSource('foo%2')).toBe(false);
+    expect(isSource('foo%ZZ')).toBe(false);
+    expect(isSource('http://[::1')).toBe(false);
+    expect(isSource('http://example.test:abc')).toBe(false);
+    expect(isSource('custom://example.test%20/path')).toBe(false);
+    expect(isSource('a#b#c')).toBe(false);
+    expect(isSource('a\\b')).toBe(false);
     expect(isSource('a'.repeat(256))).toBe(false);
   });
 
@@ -136,13 +153,6 @@ describe('validators and extractors', () => {
     expect(extractSubject(attribution, 'labels.toString')).toBeUndefined();
     expect(extractSubject({ environment: 'test' }, 'labels.tenant_id')).toBeUndefined();
     expect(extractSubject(undefined, 'account_id')).toBeUndefined();
-  });
-
-  it('resolves source from configured override, emitter name or fallback', () => {
-    expect(resolveSource('emitter-a', 'configured-src')).toBe('configured-src');
-    expect(resolveSource('@audr/openrouter', undefined)).toBe('@audr/openrouter');
-    expect(resolveSource('bad emitter with space', undefined)).toBe(DEFAULT_SOURCE);
-    expect(resolveSource(undefined, undefined)).toBe(DEFAULT_SOURCE);
   });
 
   it('rejects out-of-range years in formatTimestamp', () => {

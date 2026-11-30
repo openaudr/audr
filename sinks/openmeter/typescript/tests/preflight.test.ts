@@ -6,7 +6,7 @@ import { record } from './helpers.js';
 const config: PreflightConfig = {
   eventType: 'audr.record',
   subjectField: 'account_id',
-  source: undefined,
+  source: 'audr',
 };
 
 describe('preflight', () => {

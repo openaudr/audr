@@ -12,6 +12,7 @@ import { type CredentialOptions, resolveCredentials } from './credentials.js';
 import {
   type CloudEvent,
   DEFAULT_EVENT_TYPE,
+  DEFAULT_SOURCE,
   DEFAULT_SUBJECT_FIELD,
   isEventType,
   isSource,
@@ -49,10 +50,7 @@ export interface OpenMeterSinkOptions extends CredentialOptions, TransportOption
    * Use `'labels.<key>'` to read a key from `attribution.labels`.
    */
   readonly subjectField?: SubjectField | undefined;
-  /**
-   * Optional fixed CloudEvent `source` URI-reference. When omitted, each event uses the
-   * record's `emitter.name` when valid, else `'audr'`.
-   */
+  /** CloudEvent `source` URI-reference. Default `'audr'`. */
   readonly source?: string | undefined;
   readonly retry?: RetryOptions | undefined;
   /** Receives value-free diagnostics. Default: none, the sink logs nothing. */
@@ -69,7 +67,7 @@ type Exchange =
  * Each record becomes one CloudEvents 1.0 event (`specversion: '1.0'`) sent in a
  * `application/cloudevents-batch+json` array: `id` is `record_id`, `subject` is the
  * configured attribution field (default `account_id`), `type` is the configured `eventType`
- * (default `'audr.record'`), `source` is the configured `source` or `emitter.name`, `time` is
+ * (default `'audr.record'`), `source` is the configured `source` (default `'audr'`), `time` is
  * `timing.event_time` in UTC, and `data` is the flattened record.
  *
  * OpenMeter validates a batch request as a unit and answers `400` when an event breaks the
@@ -83,7 +81,7 @@ export class OpenMeterSink implements Sink {
   readonly #headers: Readonly<Record<string, string>>;
   readonly #eventType: string;
   readonly #subjectField: SubjectField;
-  readonly #source: string | undefined;
+  readonly #source: string;
   readonly #retry: RetryPolicy;
   readonly #transport: Transport;
   readonly #logger: Logger;
@@ -91,12 +89,13 @@ export class OpenMeterSink implements Sink {
   constructor(options: OpenMeterSinkOptions = {}) {
     const { endpoint, authorization } = resolveCredentials(options);
     this.#endpoint = endpoint;
-    this.#headers = Object.freeze({
+    const headers: Record<string, string> = {
       Accept: 'application/json',
-      Authorization: authorization,
       'Content-Type': CONTENT_TYPE,
       'User-Agent': USER_AGENT,
-    });
+    };
+    if (authorization !== undefined) headers.Authorization = authorization;
+    this.#headers = Object.freeze(headers);
     this.#eventType = validateEventType(options.eventType);
     this.#subjectField = validateSubjectField(options.subjectField);
     this.#source = validateSource(options.source);
@@ -358,12 +357,11 @@ function validateSubjectField(subjectField: unknown): SubjectField {
   return subjectField;
 }
 
-function validateSource(source: unknown): string | undefined {
-  if (source === undefined) return undefined;
+function validateSource(source: unknown): string {
+  if (source === undefined) return DEFAULT_SOURCE;
   if (!isSource(source)) {
     throw new ConfigurationError(
-      'source must be a non-empty URI-reference of at most 255 characters without whitespace ' +
-        'or control characters',
+      'source must be a valid non-empty RFC 3986 URI-reference of at most 255 characters',
     );
   }
   return source;

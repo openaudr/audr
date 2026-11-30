@@ -16,9 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   names with `__` (for example `usage__llm__input_tokens`).
 - Maps `record_id` to CloudEvent `id`, a configured `subjectField` (default `account_id`,
   or `subscription_id`, `user_id`, `feature_id`, `labels.<key>`) to `subject`, a configured
-  `eventType` (default `audr.record`) to `type`, optional `source` (defaulting to
-  `emitter.name` or `audr`) to `source`, UTC `timing.event_time` to `time`, and the
-  flattened record to `data`.
+  `eventType` (default `audr.record`) to `type`, a validated `source` URI-reference (default
+  `audr`) to `source`, UTC `timing.event_time` to `time`, and the flattened record to `data`.
 - Rejects unusable records locally (`missing_subject`, `invalid_subject`,
   `invalid_timestamp`, `unencodable_field`, `unsupported_correction`,
   `duplicate_record_id`), parses RFC 7807 Problem Details `400` responses to reject named

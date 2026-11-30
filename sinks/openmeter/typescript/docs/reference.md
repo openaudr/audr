@@ -10,12 +10,12 @@ covers setup and usage.
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `apiKey` | `OPENMETER_API_KEY` | OpenMeter API key, sent as `Authorization: Bearer`; always required |
+| `apiKey` | `OPENMETER_API_KEY` (optional) | Optional OpenMeter API key, sent as `Authorization: Bearer`; omit for an unauthenticated self-hosted server |
 | `apiUrl` | `OPENMETER_API_URL`, then `https://openmeter.cloud` | OpenMeter origin, an origin with `/api/v1`, or the full events URL |
-| `allowInsecureHttp` | `false` | Permits an `http` `apiUrl`, which sends the API key unencrypted |
+| `allowInsecureHttp` | `false` | Permits an `http` `apiUrl`, which sends requests (and `apiKey`, if set) unencrypted |
 | `eventType` | `'audr.record'` | CloudEvent `type` sent on every record |
 | `subjectField` | `'account_id'` | AUDR attribution field mapped to `subject`: `account_id`, `subscription_id`, `user_id`, `feature_id` or `labels.<key>` |
-| `source` | `record.emitter.name` or `'audr'` | Fixed CloudEvent `source` URI-reference |
+| `source` | `'audr'` | CloudEvent `source` URI-reference, validated at construction |
 | `retry` | see [Retries](#retries) | Retry budget and backoff |
 | `timeoutMs` | `10000` | Deadline for each HTTP request, in milliseconds |
 | `fetch` | `globalThis.fetch` | Replaces `fetch`, for example with one backed by an undici `Agent` for connection-pool tuning |
@@ -56,7 +56,10 @@ must not carry userinfo, a query string, a fragment, a backslash, an internation
 name or an explicit default port. The API key is sent to the resulting endpoint only, and
 the sink never follows a redirect.
 
-`apiKey` is a non-empty string of printable ASCII characters without spaces.
+When configured, `apiKey` is a non-empty string of printable ASCII characters without spaces,
+sent only to the resulting endpoint as `Authorization: Bearer`. When omitted (and
+`OPENMETER_API_KEY` is unset), no `Authorization` header is sent, supporting unauthenticated
+self-hosted OpenMeter servers.
 
 ## CloudEvents mapping
 
@@ -67,7 +70,7 @@ array sent to `POST /api/v1/events`.
 | --- | --- |
 | `specversion` | `'1.0'` |
 | `id` | `record_id` |
-| `source` | `source` option, else `emitter.name` when it is a valid URI-reference, else `'audr'` |
+| `source` | `source` option (default `'audr'`), validated as an RFC 3986 URI-reference at construction |
 | `type` | `eventType` option (default `'audr.record'`) |
 | `subject` | `attribution.<subjectField>` (or `attribution.labels[<key>]` for `labels.<key>`) |
 | `time` | `timing.event_time`, converted to UTC RFC 3339 with millisecond precision |
@@ -115,8 +118,9 @@ unaffected.
 | `auth`, `forbidden`, `not_found`, `payload_too_large`, `http_<status>` | OpenMeter refused the request that carried the record, after another record of the batch had reached an outcome, see [Batch results](#batch-results) |
 
 Records that repeat an earlier record of the batch byte for byte share that record's event
-and its outcome. Records that share a `record_id` but differ are all rejected, because
-OpenMeter de-duplicates on `(source, id)` and sending either would silently discard the other.
+and its outcome. Records that share a `record_id` but differ are all rejected, because when
+deduplication is enabled OpenMeter de-duplicates on `(source, id)` and would silently discard
+the later event.
 
 ## Responses
 
@@ -161,12 +165,13 @@ permanent failure with `http_400` otherwise.
 
 ## Idempotency
 
-OpenMeter de-duplicates events on `(source, id)`.
+OpenMeter supports event deduplication on `(source, id)`, but **deduplication is disabled by
+default** in OpenMeter. Retries and redeliveries of `unknown` records are duplicate-safe only
+when deduplication is explicitly enabled on the OpenMeter server.
 
 - The sink serializes each request body once and resends those exact bytes on retry, so a
   retry always carries the same `id`, `source` and `time`.
-- Keep `record_id` and `source` (either via the `source` option or a stable `emitter.name`)
-  constant across replays.
+- Keep `record_id` and the configured `source` (default `'audr'`) constant across replays.
 - Restated records carrying `corrects` are rejected locally with `unsupported_correction`.
 
 ## Batch results

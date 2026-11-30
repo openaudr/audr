@@ -14,7 +14,10 @@ const ACCEPTED_PATHS = new Set(['', '/api/v1', EVENTS_PATH]);
 const API_KEY = /^[\x21-\x7e]+$/;
 
 export interface CredentialOptions {
-  /** An OpenMeter API key, sent as a bearer token. Always required. Env: `OPENMETER_API_KEY`. */
+  /**
+   * Optional OpenMeter API key, sent as a bearer token. Required for OpenMeter Cloud; omit for
+   * an unauthenticated self-hosted OpenMeter server. Env: `OPENMETER_API_KEY`.
+   */
   readonly apiKey?: string | undefined;
   /**
    * The OpenMeter API origin, `/api/v1` or the full events path. Default
@@ -28,8 +31,8 @@ export interface CredentialOptions {
 export interface Credentials {
   /** The validated events URL; the only destination the key is ever sent to. */
   readonly endpoint: string;
-  /** The HTTP `Authorization` header value. Never log it. */
-  readonly authorization: string;
+  /** The HTTP `Authorization` header value, when an API key is configured. Never log it. */
+  readonly authorization: string | undefined;
 }
 
 /** Resolve credentials once, preferring explicit options over the environment. */
@@ -38,9 +41,6 @@ export function resolveCredentials(
   env: NodeJS.ProcessEnv = process.env,
 ): Readonly<Credentials> {
   const apiKey = options.apiKey ?? env.OPENMETER_API_KEY;
-  if (apiKey === undefined) {
-    throw new ConfigurationError('apiKey is required; provide apiKey or set OPENMETER_API_KEY');
-  }
   const allowInsecureHttp = options.allowInsecureHttp ?? false;
   if (typeof allowInsecureHttp !== 'boolean') {
     throw new ConfigurationError('allowInsecureHttp must be a boolean');
@@ -50,7 +50,7 @@ export function resolveCredentials(
       options.apiUrl ?? env.OPENMETER_API_URL ?? DEFAULT_API_URL,
       allowInsecureHttp,
     ),
-    authorization: bearerAuthorization(apiKey),
+    authorization: apiKey === undefined ? undefined : bearerAuthorization(apiKey),
   });
 }
 
@@ -101,7 +101,9 @@ export function parseApiUrl(apiUrl: unknown, allowInsecureHttp = false): string 
 
 function bearerAuthorization(apiKey: unknown): string {
   if (typeof apiKey !== 'string' || apiKey === '') {
-    throw new ConfigurationError('apiKey must not be empty; set OPENMETER_API_KEY');
+    throw new ConfigurationError(
+      'apiKey must not be empty; omit apiKey if authentication is not used',
+    );
   }
   if (!API_KEY.test(apiKey)) {
     throw new ConfigurationError('apiKey must contain only printable ASCII without spaces');

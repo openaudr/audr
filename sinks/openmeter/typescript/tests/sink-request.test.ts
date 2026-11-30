@@ -49,7 +49,7 @@ describe('OpenMeterSink requests', () => {
     expect(event).toMatchObject({
       specversion: '1.0',
       id: rec.record_id,
-      source: 'audr-testing',
+      source: 'audr',
       type: 'audr.record',
       subject: 'acct_99',
       time: '2026-09-08T12:00:00.500Z',
@@ -90,7 +90,27 @@ describe('OpenMeterSink requests', () => {
     }
   });
 
-  it('applies configured eventType and source, falling back to audr when emitter is absent', async () => {
+  it('omits the Authorization header when apiKey is not configured', async () => {
+    const { fetch, calls } = fakeFetch(ok);
+    const sink = new OpenMeterSink({
+      apiUrl: 'http://localhost:8888',
+      allowInsecureHttp: true,
+      fetch,
+    });
+
+    const result = await sink.deliver([record()]);
+
+    expect(result).toEqual({ outcome: 'accepted', rejected: [] });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.headers).toEqual({
+      Accept: 'application/json',
+      'Content-Type': 'application/cloudevents-batch+json',
+      'User-Agent': `audr-sink-openmeter/${VERSION} (typescript)`,
+    });
+    expect('Authorization' in (calls[0]?.headers ?? {})).toBe(false);
+  });
+
+  it('applies configured eventType and source, defaulting source to audr regardless of emitter.name', async () => {
     const { fetch: fetch1, calls: calls1 } = fakeFetch(ok);
     await makeSink({
       fetch: fetch1,
@@ -101,8 +121,11 @@ describe('OpenMeterSink requests', () => {
     expect(calls1[0]?.events[0]?.source).toBe('urn:example:router');
 
     const { fetch: fetch2, calls: calls2 } = fakeFetch(ok);
-    const noEmitter = { ...record(), emitter: undefined };
-    await makeSink({ fetch: fetch2 }).deliver([noEmitter]);
+    const withEmitter = record(
+      {},
+      { emitter: { component: 'harness', name: 'my-service', version: '1.0.0' } },
+    );
+    await makeSink({ fetch: fetch2 }).deliver([withEmitter]);
     expect(calls2[0]?.events[0]?.source).toBe('audr');
   });
 
@@ -143,6 +166,18 @@ describe('OpenMeterSink requests', () => {
     );
     expect(() => new OpenMeterSink({ ...base, source: '' })).toThrow(ConfigurationError);
     expect(() => new OpenMeterSink({ ...base, source: 'has space' })).toThrow(ConfigurationError);
+    expect(() => new OpenMeterSink({ ...base, source: ':missing-scheme' })).toThrow(
+      ConfigurationError,
+    );
+    expect(() => new OpenMeterSink({ ...base, source: '1abc:foo' })).toThrow(ConfigurationError);
+    expect(() => new OpenMeterSink({ ...base, source: 'foo%ZZ' })).toThrow(ConfigurationError);
+    expect(() => new OpenMeterSink({ ...base, source: 'http://[::1' })).toThrow(ConfigurationError);
+    expect(() => new OpenMeterSink({ ...base, source: 'http://example.test:abc' })).toThrow(
+      ConfigurationError,
+    );
+    expect(() => new OpenMeterSink({ ...base, source: 'custom://example.test%20/v1' })).toThrow(
+      ConfigurationError,
+    );
     expect(new OpenMeterSink(base).toString()).toBe(`OpenMeterSink(endpoint=${EVENTS_URL})`);
     expect(ACCOUNT_ID).toBe('customer-42');
   });

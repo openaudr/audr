@@ -33,7 +33,7 @@ if (
   event.specversion !== '1.0' ||
   event.id !== record.record_id ||
   event.type !== 'audr.record' ||
-  event.source !== 'audr-testing' ||
+  event.source !== 'audr' ||
   event.subject !== 'customer-1' ||
   event.data.attribution__subscription_id !== 'sub_1'
 ) {

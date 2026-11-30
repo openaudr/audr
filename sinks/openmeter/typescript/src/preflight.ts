@@ -11,7 +11,6 @@ import {
   createEvent,
   extractSubject,
   InvalidEventError,
-  resolveSource,
   type SubjectField,
 } from './event.js';
 import { flattenRecord } from './flatten.js';
@@ -19,7 +18,7 @@ import { flattenRecord } from './flatten.js';
 export interface PreflightConfig {
   readonly eventType: string;
   readonly subjectField: SubjectField;
-  readonly source: string | undefined;
+  readonly source: string;
 }
 
 export interface Preflight {
@@ -74,7 +73,7 @@ function encode(record: AudrRecord, config: PreflightConfig): CloudEvent {
   if (record.corrects !== undefined) throw new InvalidEventError('unsupported_correction');
   return createEvent({
     id: record.record_id,
-    source: resolveSource(record.emitter?.name, config.source),
+    source: config.source,
     type: config.eventType,
     subject: extractSubject(record.attribution, config.subjectField),
     eventTime: record.timing.event_time,
