@@ -340,8 +340,7 @@ function validateEventType(eventType: unknown): string {
   if (eventType === undefined) return DEFAULT_EVENT_TYPE;
   if (!isEventType(eventType)) {
     throw new ConfigurationError(
-      'eventType must be a non-empty string of at most 255 characters without surrounding ' +
-        'whitespace or control characters',
+      'eventType must be a non-empty string without surrounding whitespace or control characters',
     );
   }
   return eventType;
@@ -360,9 +359,7 @@ function validateSubjectField(subjectField: unknown): SubjectField {
 function validateSource(source: unknown): string {
   if (source === undefined) return DEFAULT_SOURCE;
   if (!isSource(source)) {
-    throw new ConfigurationError(
-      'source must be a valid non-empty RFC 3986 URI-reference of at most 255 characters',
-    );
+    throw new ConfigurationError('source must be a valid non-empty RFC 3986 URI-reference');
   }
   return source;
 }

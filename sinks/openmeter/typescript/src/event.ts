@@ -43,7 +43,6 @@ export const CLOUDEVENTS_SPEC_VERSION = '1.0' as const;
 export const DEFAULT_EVENT_TYPE = 'audr.record';
 export const DEFAULT_SUBJECT_FIELD: SubjectField = 'account_id';
 export const DEFAULT_SOURCE = 'audr';
-export const MAX_ATTRIBUTE_LENGTH = 255;
 
 const DIRECT_SUBJECT_FIELDS = new Set<string>([
   'account_id',
@@ -81,8 +80,8 @@ export function createEvent(fields: EventFields): CloudEvent {
   if (subject === undefined || (typeof subject === 'string' && subject.trim() === '')) {
     throw new InvalidEventError('missing_subject');
   }
-  if (!isSubject(subject)) throw new InvalidEventError('invalid_subject');
-  if (!isId(id)) throw new InvalidEventError('invalid_field:/record_id');
+  if (!isAttribute(subject)) throw new InvalidEventError('invalid_subject');
+  if (!isAttribute(id)) throw new InvalidEventError('invalid_field:/record_id');
   const time = formatTimestamp(fields.eventTime);
   validateData(fields.data);
   return Object.freeze({
@@ -101,23 +100,16 @@ export function createEvent(fields: EventFields): CloudEvent {
  * stray space silently stops metering.
  */
 export function isEventType(type: unknown): type is string {
-  return (
-    typeof type === 'string' &&
-    type !== '' &&
-    type === type.trim() &&
-    type.length <= MAX_ATTRIBUTE_LENGTH &&
-    !hasControlChar(type)
-  );
+  return isAttribute(type);
 }
 
 /**
  * Whether `source` is a valid CloudEvent `source` URI-reference (RFC 3986) that OpenMeter's
- * Go `net/url.Parse` accepts: non-empty, at most 255 characters, valid URI-reference characters
- * and percent-escapes, valid scheme or colon-free first relative segment, and a valid URL
- * authority when present.
+ * Go `net/url.Parse` accepts: non-empty, valid URI-reference characters and percent-escapes,
+ * valid scheme or colon-free first relative segment, and a valid URL authority when present.
  */
 export function isSource(source: unknown): source is string {
-  if (typeof source !== 'string' || source === '' || source.length > MAX_ATTRIBUTE_LENGTH) {
+  if (typeof source !== 'string' || source === '') {
     return false;
   }
   if (!URI_REFERENCE_CHARS.test(source) || INVALID_PERCENT_ENCODING.test(source)) return false;
@@ -193,23 +185,9 @@ export function formatTimestamp(eventTime: string): string {
   return iso;
 }
 
-function isSubject(value: unknown): value is string {
+function isAttribute(value: unknown): value is string {
   return (
-    typeof value === 'string' &&
-    value !== '' &&
-    value === value.trim() &&
-    value.length <= MAX_ATTRIBUTE_LENGTH &&
-    !hasControlChar(value)
-  );
-}
-
-function isId(value: unknown): value is string {
-  return (
-    typeof value === 'string' &&
-    value !== '' &&
-    value === value.trim() &&
-    value.length <= MAX_ATTRIBUTE_LENGTH &&
-    !hasControlChar(value)
+    typeof value === 'string' && value !== '' && value === value.trim() && !hasControlChar(value)
   );
 }
 

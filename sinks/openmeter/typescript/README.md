@@ -12,6 +12,11 @@ holding the flattened record. ESM with full type declarations; no runtime depend
 `@openaudr/audr`.
 
 > **Status: alpha.** Until 1.0.0, a minor release may change the public API.
+>
+> **API scope:** This sink targets OpenMeter's **v1** CloudEvents ingest API
+> (`POST /api/v1/events`) for OpenMeter Cloud v1 and self-hosted open-source OpenMeter servers.
+> Kong Konnect Metering & Billing **v3** (`POST /api/v3/openmeter/events`) is not currently
+> supported.
 
 ## Setup
 

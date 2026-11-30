@@ -42,7 +42,11 @@ const sink = new OpenMeterSink({
 
 ### Endpoint
 
-`apiUrl` names one endpoint in any of three forms. The path is checked, not guessed: any
+This sink targets OpenMeter's **v1** CloudEvents ingest API (`POST /api/v1/events`) for
+OpenMeter Cloud v1 and self-hosted open-source OpenMeter servers. Kong Konnect Metering &
+Billing **v3** (`POST /api/v3/openmeter/events`) is not currently supported.
+
+`apiUrl` names one v1 endpoint in any of three forms. The path is checked, not guessed: any
 other path is rejected.
 
 | `apiUrl` | Endpoint |
@@ -107,10 +111,10 @@ unaffected.
 | `detail` | Cause |
 | --- | --- |
 | `missing_subject` | The configured `subjectField` is absent or blank on the record |
-| `invalid_subject` | The extracted subject has surrounding whitespace, control characters or exceeds 255 characters |
+| `invalid_subject` | The extracted subject has surrounding whitespace or control characters |
 | `unsupported_correction` | The record carries `corrects`; OpenMeter ingestion is append-only |
 | `invalid_timestamp` | `timing.event_time` is not a valid RFC 3339 instant with a 4-digit year |
-| `invalid_field:/record_id` | `record_id` is empty, has surrounding whitespace, control characters or exceeds 255 characters |
+| `invalid_field:/record_id` | `record_id` is empty, has surrounding whitespace or control characters |
 | `unencodable_field:<pointer>` | The field at the JSON pointer cannot be encoded, see [Flattening](#flattening) |
 | `unencodable_record` | The record lacks the structure the encoder reads |
 | `duplicate_record_id` | Several records of the batch share a `record_id` and differ in content |

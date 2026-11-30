@@ -87,11 +87,24 @@ describe('validators and extractors', () => {
   it('validates eventType', () => {
     expect(isEventType('audr.record')).toBe(true);
     expect(isEventType('ai.tokens')).toBe(true);
+    expect(isEventType('a'.repeat(256))).toBe(true);
     expect(isEventType('')).toBe(false);
     expect(isEventType(' audr.record')).toBe(false);
     expect(isEventType('audr\trecord')).toBe(false);
-    expect(isEventType('a'.repeat(256))).toBe(false);
     expect(isEventType(123)).toBe(false);
+  });
+
+  it('accepts 256-character subjects per the AUDR label value limit', () => {
+    const subject = 'a'.repeat(256);
+    const event = createEvent({
+      id: '01J8ZQ8Y2K3M4N5P6Q7R8S9T0V',
+      source: 'audr',
+      type: 'audr.record',
+      subject,
+      eventTime: '2026-09-08T12:00:00.000Z',
+      data: {},
+    });
+    expect(event.subject).toBe(subject);
   });
 
   it('validates source URI-reference against RFC 3986 and Go net/url.Parse rules', () => {
@@ -105,6 +118,7 @@ describe('validators and extractors', () => {
     expect(isSource('a%20b')).toBe(true);
     expect(isSource('http://[::1]:8080/v1')).toBe(true);
     expect(isSource('//example.test/path')).toBe(true);
+    expect(isSource('a'.repeat(256))).toBe(true);
     expect(isSource('')).toBe(false);
     expect(isSource('my service')).toBe(false);
     expect(isSource('bad\x00source')).toBe(false);
@@ -120,7 +134,6 @@ describe('validators and extractors', () => {
     expect(isSource('custom://example.test%20/path')).toBe(false);
     expect(isSource('a#b#c')).toBe(false);
     expect(isSource('a\\b')).toBe(false);
-    expect(isSource('a'.repeat(256))).toBe(false);
   });
 
   it('validates subjectField and extracts values safely', () => {
