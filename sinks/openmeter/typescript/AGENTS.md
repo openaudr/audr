@@ -19,8 +19,9 @@ Examples must stub `fetch` and run without credentials or network access.
 
 ## Rules
 
-1. `apiKey` is optional (`OPENMETER_API_KEY`): omit it for an unauthenticated self-hosted
-   OpenMeter server, and omit the `Authorization` header when no key is configured. Explicit
+1. `apiKey` (`OPENMETER_API_KEY`) is required when `apiUrl` is unset, because the default
+   endpoint is OpenMeter Cloud. With an `apiUrl`, it is optional: omit the `Authorization`
+   header when no key is configured. Explicit
    options take precedence over `OPENMETER_API_KEY` and `OPENMETER_API_URL`. When set, the key
    is sent only as a bearer token in the `Authorization` header to the validated endpoint, and
    redirects are never followed. `http:` URLs are rejected unless `allowInsecureHttp: true` is

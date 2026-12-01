@@ -10,7 +10,7 @@ covers setup and usage.
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `apiKey` | `OPENMETER_API_KEY` (optional) | Optional OpenMeter API key, sent as `Authorization: Bearer`; omit for an unauthenticated self-hosted server |
+| `apiKey` | `OPENMETER_API_KEY` | OpenMeter API key, sent as `Authorization: Bearer`; required when `apiUrl` is unset, optional for a self-hosted server that does not authenticate |
 | `apiUrl` | `OPENMETER_API_URL`, then `https://openmeter.cloud` | OpenMeter origin, an origin with `/api/v1`, or the full events URL |
 | `allowInsecureHttp` | `false` | Permits an `http` `apiUrl`, which sends requests (and `apiKey`, if set) unencrypted |
 | `eventType` | `'audr.record'` | CloudEvent `type` sent on every record |
@@ -169,9 +169,10 @@ permanent failure with `http_400` otherwise.
 
 ## Idempotency
 
-OpenMeter supports event deduplication on `(source, id)`, but **deduplication is disabled by
-default** in OpenMeter. Retries and redeliveries of `unknown` records are duplicate-safe only
-when deduplication is explicitly enabled on the OpenMeter server.
+OpenMeter deduplicates events on `(source, id)` when deduplication is enabled. Deduplication
+is disabled by default on a self-hosted server; OpenMeter's quickstart configuration
+explicitly enables it, with a 32-day expiration. Retries and redeliveries of `unknown` records
+are duplicate-safe only when the server deduplicates.
 
 - The sink serializes each request body once and resends those exact bytes on retry, so a
   retry always carries the same `id`, `source` and `time`.

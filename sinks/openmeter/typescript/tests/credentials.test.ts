@@ -38,14 +38,23 @@ describe('resolveCredentials', () => {
     });
   });
 
-  it('omits authorization when neither apiKey nor OPENMETER_API_KEY is set', () => {
-    const creds = resolveCredentials({}, {});
+  it('omits authorization for a configured apiUrl without an API key', () => {
+    const creds = resolveCredentials({ apiUrl: 'https://openmeter.internal:8888' }, {});
 
     expect(creds).toEqual({
-      endpoint: `${DEFAULT_API_URL}/api/v1/events`,
+      endpoint: 'https://openmeter.internal:8888/api/v1/events',
       authorization: undefined,
     });
     expect(Object.isFrozen(creds)).toBe(true);
+    expect(
+      resolveCredentials({}, { OPENMETER_API_URL: 'https://openmeter.internal:8888' })
+        .authorization,
+    ).toBeUndefined();
+  });
+
+  it('requires an API key for the default OpenMeter Cloud endpoint', () => {
+    expect(() => resolveCredentials({}, {})).toThrow(ConfigurationError);
+    expect(() => resolveCredentials({}, {})).toThrow(/apiKey is required for OpenMeter Cloud/);
   });
 
   it('throws when apiKey is explicitly empty or invalid', () => {
