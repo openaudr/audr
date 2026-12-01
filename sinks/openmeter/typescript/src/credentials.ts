@@ -15,8 +15,9 @@ const API_KEY = /^[\x21-\x7e]+$/;
 
 export interface CredentialOptions {
   /**
-   * Optional OpenMeter API key, sent as a bearer token. Required for OpenMeter Cloud; omit for
-   * an unauthenticated self-hosted OpenMeter server. Env: `OPENMETER_API_KEY`.
+   * OpenMeter API key, sent as a bearer token. Required when `apiUrl` is unset, because the
+   * default endpoint is OpenMeter Cloud; optional for a self-hosted OpenMeter server that does
+   * not authenticate. Env: `OPENMETER_API_KEY`.
    */
   readonly apiKey?: string | undefined;
   /**
@@ -41,15 +42,19 @@ export function resolveCredentials(
   env: NodeJS.ProcessEnv = process.env,
 ): Readonly<Credentials> {
   const apiKey = options.apiKey ?? env.OPENMETER_API_KEY;
+  const apiUrl = options.apiUrl ?? env.OPENMETER_API_URL;
+  // The default endpoint is OpenMeter Cloud, which always authenticates.
+  if (apiKey === undefined && apiUrl === undefined) {
+    throw new ConfigurationError(
+      'apiKey is required for OpenMeter Cloud; provide apiKey or set OPENMETER_API_KEY',
+    );
+  }
   const allowInsecureHttp = options.allowInsecureHttp ?? false;
   if (typeof allowInsecureHttp !== 'boolean') {
     throw new ConfigurationError('allowInsecureHttp must be a boolean');
   }
   return Object.freeze({
-    endpoint: parseApiUrl(
-      options.apiUrl ?? env.OPENMETER_API_URL ?? DEFAULT_API_URL,
-      allowInsecureHttp,
-    ),
+    endpoint: parseApiUrl(apiUrl ?? DEFAULT_API_URL, allowInsecureHttp),
     authorization: apiKey === undefined ? undefined : bearerAuthorization(apiKey),
   });
 }

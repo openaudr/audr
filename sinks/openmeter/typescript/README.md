@@ -78,7 +78,7 @@ A runnable version against a stand-in endpoint is
 
 | Option | Environment | Default | Meaning |
 | --- | --- | --- | --- |
-| `apiKey` | `OPENMETER_API_KEY` | none | Optional OpenMeter API key, sent as `Authorization: Bearer`. Required for OpenMeter Cloud; omit for an unauthenticated self-hosted server. |
+| `apiKey` | `OPENMETER_API_KEY` | none | OpenMeter API key, sent as `Authorization: Bearer`. Required when `apiUrl` is unset; optional for a self-hosted server that does not authenticate. |
 | `apiUrl` | `OPENMETER_API_URL` | `https://openmeter.cloud` | Origin, origin with `/api/v1`, or full `/api/v1/events` URL. |
 | `allowInsecureHttp` | none | `false` | Permit an `http:` `apiUrl` for a self-hosted instance on a trusted network. |
 | `eventType` | none | `'audr.record'` | CloudEvent `type` sent on every record. |
@@ -128,8 +128,8 @@ maps each response status to an outcome.
 Transient failures (`408`, `429`, `5xx`, transport errors) are retried inside `deliver()`, a
 bounded number of times, with the identical serialized request body. A retry therefore carries
 the same `id`, `source` and `time`. Duplicate-free retries rely on OpenMeter's event
-deduplication on `(source, id)`, which is **disabled by default** in OpenMeter and must be
-explicitly enabled on the server.
+deduplication on `(source, id)`. Deduplication is disabled by default on a self-hosted server;
+OpenMeter's quickstart configuration explicitly enables it.
 
 This sink forwards **every field of the record**, including `attribution.labels` and any
 `x_*` extension, to OpenMeter verbatim. `attribution.labels` MUST NOT contain PII and
@@ -153,9 +153,9 @@ follows a redirect.
 aborts any request in flight, and later deliveries answer `closed`. A batch that closing
 interrupts answers `closed`; when earlier requests of that batch had already settled records,
 it answers `accepted` and lists the remaining records as `unknown`. Delivering an unknown
-record again is safe **only when OpenMeter event deduplication is enabled** on the server:
-OpenMeter turns deduplication on `(source, id)` **off by default**, so redelivering an unknown
-record without enabling deduplication can double-count usage.
+record again is safe only when the OpenMeter server deduplicates events on `(source, id)`.
+On a self-hosted server without deduplication enabled, redelivering an unknown record can
+double-count usage.
 
 ## Documentation
 
