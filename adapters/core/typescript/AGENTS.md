@@ -20,10 +20,11 @@ run without credentials or network access.
 
 ## Rules
 
-1. `src/index.ts`, `src/file-sink.ts` and `src/testing.ts` are the three entry points
-   (`@openaudr/audr`, `@openaudr/audr/file`, `@openaudr/audr/testing`), and `tests/public-api.test.ts` pins their
-   runtime exports. Adding an export is a public API change; make it deliberately and
-   update the test. Keep the surface small.
+1. `src/index.ts`, `src/file-sink.ts`, `src/http.ts` and `src/testing.ts` are the four
+   entry points (`@openaudr/audr`, `@openaudr/audr/file`, `@openaudr/audr/http`,
+   `@openaudr/audr/testing`), and `tests/public-api.test.ts` pins their runtime exports.
+   Adding an export is a public API change; make it deliberately and update the test.
+   Keep the surface small.
 2. The one runtime dependency is `uuid`, which has none of its own. Add another only by
    agreement; Ajv and quicktype are development dependencies and stay so. The root entry
    point imports nothing from `node:` so it runs in any modern JavaScript runtime.

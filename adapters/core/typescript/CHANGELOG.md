@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `@openaudr/audr/http`, the delivery building blocks HTTP sinks share: `RetryPolicy`,
+  `isTransient`, `retryHintMs`, `parseRetryAfterMs`, `Transport` with `ClosedError` and
+  `AbortedError`, `readJson`, `discardBody`, `diagnosticName`, `safeLogger`,
+  `canonicalJson`, `jsonPointer` and `isPlainObject`. Runtime-neutral, like the root entry
+  point.
+- `@openaudr/audr/testing` adds `respond`, `hangingFetch`, `recordingLogger` and `settle`
+  for testing a sink against a fake `fetch`.
+
 ## [0.2.0] - 2026-10-20
 
 ### Changed

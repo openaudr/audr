@@ -10,7 +10,8 @@ covers setup and usage.
 | --- | --- |
 | `@openaudr/audr` | `Client`, `createRecord`, validation and encoding, the sink contract; no Node-specific APIs |
 | `@openaudr/audr/file` | `FileSink`, which writes JSON Lines through `node:fs` |
-| `@openaudr/audr/testing` | `makeRecord`, `MemorySink` and `assertSinkContract` |
+| `@openaudr/audr/http` | Retry, transport and encoding helpers for HTTP sinks; no Node-specific APIs |
+| `@openaudr/audr/testing` | `makeRecord`, `MemorySink`, `assertSinkContract` and helpers for testing a sink against a fake `fetch` |
 
 ## Client
 
@@ -156,6 +157,33 @@ value.
 | `makeRecord(overrides)` | A valid, minimal generation record with `overrides` applied |
 | `new MemorySink({ reject, failWith })` | An in-memory sink that keeps every accepted record in `records` |
 | `await assertSinkContract(sink)` | Asserts that a sink honours the contract above |
+| `respond(status, body?, headers?)` | A `Response`; a string body is sent as given, anything else as JSON |
+| `hangingFetch()` | A `fetch` that never answers and rejects once its signal aborts |
+| `recordingLogger()` | A `Logger` that keeps each message in `lines`, prefixed `warn:` or `error:` |
+| `await settle()` | Lets pending promise chains run until they block on I/O or a timer |
+
+## HTTP sink helpers
+
+`@openaudr/audr/http` holds what every HTTP sink needs, so a sink keeps only its event
+mapping, its credentials and the reading of its destination's responses. Nothing in it is
+Node-specific.
+
+| Export | Purpose |
+| --- | --- |
+| `new RetryPolicy({ maxAttempts, initialBackoffMs, maxBackoffMs, multiplier })` | Bounded full-jitter backoff: defaults `3`, `500`, `30000`, `2`. `delayMs(attempt, hintMs?)` never waits less than the hint or more than `maxBackoffMs` |
+| `isTransient(status)` | `true` for `408`, `429` and every `5xx`. A sink with another retryable status checks it first |
+| `retryHintMs(status, headers, { rateLimitResetHeader?, now? })` | The longest wait a response asks for: `Retry-After` on any status, and the named rate-limit header, in seconds, on `429` only |
+| `parseRetryAfterMs(value, now?)` | A `Retry-After` in milliseconds, in the two forms RFC 9110 defines; anything else is `undefined` |
+| `new Transport({ timeoutMs, fetch })` | POSTs with a deadline (default `10000`), never follows a redirect, and is closed once by `close()`. `post()` and `pause()` take the caller's `AbortSignal` |
+| `ClosedError`, `AbortedError` | What `post()` rejects with once the transport is closed or the caller's signal aborts |
+| `readJson(response)`, `discardBody(response)` | Read a body as JSON or `undefined`; release a body that is not needed |
+| `diagnosticName(error)` | An error's system code or class name, only when identifier-shaped, else `Error` |
+| `safeLogger(logger?)` | A logger whose failures are contained, or one that drops everything |
+| `canonicalJson(value)` | JSON with sorted keys, or `undefined` for anything `JSON.stringify` would coerce |
+| `jsonPointer(segments)`, `isPlainObject(value)` | An RFC 6901 pointer; whether a value is a plain object |
+
+Messages, errors and results built with these helpers carry names, paths and status codes,
+never a record value or a credential.
 
 ## Diagnostics
 

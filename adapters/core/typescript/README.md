@@ -99,7 +99,7 @@ reports each batch's outcome rather than throwing.
 
 ## Documentation
 
-- [Reference](https://github.com/openaudr/audr/blob/main/adapters/core/typescript/docs/reference.md): client options, submission outcomes, callbacks, the sink contract, `FileSink`, validation codes, testing helpers
+- [Reference](https://github.com/openaudr/audr/blob/main/adapters/core/typescript/docs/reference.md): client options, submission outcomes, callbacks, the sink contract, `FileSink`, validation codes, testing helpers, HTTP sink helpers
 - [Examples](https://github.com/openaudr/audr/tree/main/adapters/core/typescript/examples): runnable offline, against the local filesystem
 - [Changelog](https://github.com/openaudr/audr/blob/main/adapters/core/typescript/CHANGELOG.md)
 - [AUDR specification](https://openaudr.dev), which defines every record field
