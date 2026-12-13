@@ -40,6 +40,10 @@
       "types": "./dist/file-sink.d.ts",
       "default": "./dist/file-sink.js"
     },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "default": "./dist/http.js"
+    },
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"

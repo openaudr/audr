@@ -74,6 +74,15 @@ declared dependencies.
 
 The [Chargebee sink](chargebee/python/README.md) is the reference implementation.
 
+## TypeScript specifics
+
+A TypeScript sink takes its retry policy, `Retry-After` handling, transport and JSON
+helpers from `@openaudr/audr/http` and its test helpers from `@openaudr/audr/testing`,
+so a fix to delivery reaches every sink at once. It keeps only what is particular to the
+destination: the event mapping, the credentials and the reading of a response. A status the
+destination documents as retryable beyond `isTransient`, or a rate-limit header it
+documents in seconds, is configured in the sink.
+
 ## What a new sink ships
 
 Directory `sinks/<target>/<language>/`, distribution `audr-sink-<target>`, import package

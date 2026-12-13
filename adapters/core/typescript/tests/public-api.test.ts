@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { expect, it } from 'vitest';
 
 import * as file from '../src/file-sink.js';
+import * as http from '../src/http.js';
 import * as root from '../src/index.js';
 import * as testing from '../src/testing.js';
 
@@ -33,8 +34,36 @@ it('pins the @openaudr/audr/file exports', () => {
   expect(Object.keys(file)).toEqual(['FileSink']);
 });
 
+it('pins the @openaudr/audr/http exports', () => {
+  expect(Object.keys(http).sort()).toEqual([
+    'AbortedError',
+    'ClosedError',
+    'MAX_DELAY_MS',
+    'RetryPolicy',
+    'Transport',
+    'canonicalJson',
+    'diagnosticName',
+    'discardBody',
+    'isPlainObject',
+    'isTransient',
+    'jsonPointer',
+    'parseRetryAfterMs',
+    'readJson',
+    'retryHintMs',
+    'safeLogger',
+  ]);
+});
+
 it('pins the @openaudr/audr/testing exports', () => {
-  expect(Object.keys(testing).sort()).toEqual(['MemorySink', 'assertSinkContract', 'makeRecord']);
+  expect(Object.keys(testing).sort()).toEqual([
+    'MemorySink',
+    'assertSinkContract',
+    'hangingFetch',
+    'makeRecord',
+    'recordingLogger',
+    'respond',
+    'settle',
+  ]);
 });
 
 it('keeps VERSION equal to the package version', () => {
@@ -44,7 +73,7 @@ it('keeps VERSION equal to the package version', () => {
   expect(root.VERSION).toBe(pkg.version);
 });
 
-it('keeps every module the root entry point loads free of Node-only imports', () => {
+it('keeps every module the root and http entry points load free of Node-only imports', () => {
   const src = join(import.meta.dirname, '../src');
   const seen = new Set<string>();
   const visit = (file: string): void => {
@@ -55,6 +84,7 @@ it('keeps every module the root entry point loads free of Node-only imports', ()
     for (const [, local] of text.matchAll(/from '\.\/([\w-]+)\.js'/g)) visit(`${local!}.ts`);
   };
   visit('index.ts');
+  visit('http.ts');
   expect([...seen].sort()).toEqual(
     readdirSync(src)
       .filter((file) => !['file-sink.ts', 'testing.ts'].includes(file))

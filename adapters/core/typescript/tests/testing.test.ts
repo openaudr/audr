@@ -3,7 +3,15 @@ import { AssertionError } from 'node:assert';
 import { describe, expect, it } from 'vitest';
 
 import { type AudrRecord, BatchResult, type Sink, validate } from '../src/index.js';
-import { assertSinkContract, makeRecord, MemorySink } from '../src/testing.js';
+import {
+  assertSinkContract,
+  hangingFetch,
+  makeRecord,
+  MemorySink,
+  recordingLogger,
+  respond,
+  settle,
+} from '../src/testing.js';
 
 /** A sink whose behaviour each test overrides. */
 function sink(overrides: Partial<Sink>): Sink {
@@ -111,5 +119,51 @@ describe('assertSinkContract', () => {
         },
       }),
     );
+  });
+});
+
+describe('respond', () => {
+  it('encodes a body as JSON unless it is a string, and sets status and headers', async () => {
+    const json = respond(201, { a: 1 }, { 'Retry-After': '2' });
+    expect(json.status).toBe(201);
+    expect(json.headers.get('Retry-After')).toBe('2');
+    await expect(json.text()).resolves.toBe('{"a":1}');
+    await expect(respond(400, 'plain').text()).resolves.toBe('plain');
+    await expect(respond(204).text()).resolves.toBe('');
+  });
+});
+
+describe('hangingFetch', () => {
+  it('never answers, and rejects with the abort reason once its signal fires', async () => {
+    const controller = new AbortController();
+    const pending = hangingFetch()('https://example.test', { signal: controller.signal });
+    const outcome = expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    await settle();
+    controller.abort();
+    await outcome;
+  });
+
+  it('rejects at once for a signal that has already aborted, as fetch does', async () => {
+    await expect(
+      hangingFetch()('https://example.test', { signal: AbortSignal.abort() }),
+    ).rejects.toMatchObject({ name: 'AbortError' });
+  });
+
+  it('stays pending without a signal', async () => {
+    let settled = false;
+    void hangingFetch()('https://example.test').finally(() => {
+      settled = true;
+    });
+    await settle();
+    expect(settled).toBe(false);
+  });
+});
+
+describe('recordingLogger', () => {
+  it('keeps each message with its level', () => {
+    const logger = recordingLogger();
+    logger.warn('w');
+    logger.error('e');
+    expect(logger.lines).toEqual(['warn: w', 'error: e']);
   });
 });

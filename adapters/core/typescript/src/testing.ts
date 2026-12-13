@@ -6,6 +6,7 @@ import { AssertionError } from 'node:assert';
 
 import { errorName } from './errors.js';
 import { type AudrRecord, createRecord, type RecordInput } from './record.js';
+import { type Logger } from './results.js';
 import { BatchResult, type RejectedRecord, type Sink } from './sink.js';
 import { uuidv7 } from './uuid.js';
 
@@ -99,6 +100,53 @@ export async function assertSinkContract(
   if (afterClose.outcome !== 'closed' && afterClose.outcome !== 'accepted') {
     fail(`deliver() after close() must answer closed (or accepted), got ${afterClose.outcome}`);
   }
+}
+
+/** A response with `status`, a body (a string as given, anything else as JSON) and `headers`. */
+export function respond(
+  status: number,
+  body?: unknown,
+  headers: Record<string, string> = {},
+): Response {
+  const text = body === undefined ? null : typeof body === 'string' ? body : JSON.stringify(body);
+  return new Response(text, { status, headers });
+}
+
+/**
+ * A `fetch` that never answers and rejects with the abort reason once its signal fires, or at
+ * once when the signal has already fired, as `fetch` does.
+ */
+export function hangingFetch(): typeof globalThis.fetch {
+  return (_input: string | URL | Request, init: RequestInit = {}) =>
+    new Promise<Response>((_resolve, reject) => {
+      const { signal } = init;
+      if (signal?.aborted) {
+        reject(signal.reason as Error);
+        return;
+      }
+      signal?.addEventListener(
+        'abort',
+        () => {
+          reject(signal.reason as Error);
+        },
+        { once: true },
+      );
+    });
+}
+
+/** A `Logger` that keeps each message in `lines`, prefixed with its level. */
+export function recordingLogger(): Logger & { readonly lines: string[] } {
+  const lines: string[] = [];
+  return {
+    lines,
+    warn: (message) => lines.push(`warn: ${message}`),
+    error: (message) => lines.push(`error: ${message}`),
+  };
+}
+
+/** Let pending promise chains run until they block on I/O or a timer. */
+export function settle(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 async function expectNoThrow<T>(what: string, call: () => Promise<T>): Promise<T> {
