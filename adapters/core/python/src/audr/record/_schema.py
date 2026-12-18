@@ -143,6 +143,18 @@ class Resource(FrozenBase):
             min_length=1,
         ),
     ] = None
+    provider_request_id: Annotated[
+        str | None,
+        Field(
+            description="Identifier the serving provider assigned to the operation, copied verbatim from its response, such as a message, generation or request id. It lets the record be matched to the provider's usage export or invoice line item. Opaque to AUDR and never parsed. It MUST NOT contain prompt content or key material.",
+            examples=[
+                "msg_01A2B3C4D5E6F7G8H9J0K1L2M3",
+                "gen-1757332800-a1B2c3D4e5F6g7H8i9J0",
+                "req_0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+            ],
+            min_length=1,
+        ),
+    ] = None
 
 
 class Run(FrozenBase):
@@ -495,7 +507,7 @@ class AUDR(FrozenBase):
         str,
         Field(
             description="AUDR schema version, constrained here to major version 1. Consumers MUST reject unsupported major versions; a record that uses a field introduced in a later minor version is rejected by the closed object that would hold it.",
-            examples=["1.1.0"],
+            examples=["1.2.0"],
             pattern="^1\\.\\d+\\.\\d+$",
         ),
     ]
