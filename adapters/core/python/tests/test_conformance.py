@@ -35,8 +35,8 @@ def sdk_accepts(data: dict[str, Any]) -> bool:
 
 
 def test_manifest_is_the_expected_size() -> None:
-    assert len(CASES) == 42
-    assert sum(c["expect"] == "valid" for c in CASES) == 17
+    assert len(CASES) == 44
+    assert sum(c["expect"] == "valid" for c in CASES) == 18
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["file"])

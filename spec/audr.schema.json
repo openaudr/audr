@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openaudr.dev/spec/v1.1.0/audr.schema.json",
+  "$id": "https://openaudr.dev/spec/v1.2.0-dev/audr.schema.json",
   "title": "Agent Usage Detail Record (AUDR)",
   "description": "This specification defines the Agent Usage Detail Record (AUDR), a JSON object that describes one metered operation in an agent system. A record identifies its emitter and resource, reports raw model or tool usage, associates the operation with a run, and carries attribution required for downstream cost allocation. A record MAY include an informational cost assertion.",
   "type": "object",
@@ -20,7 +20,7 @@
       "type": "string",
       "pattern": "^1\\.\\d+\\.\\d+$",
       "examples": [
-        "1.1.0"
+        "1.2.0"
       ],
       "description": "AUDR schema version, constrained here to major version 1. Consumers MUST reject unsupported major versions; a record that uses a field introduced in a later minor version is rejected by the closed object that would hold it."
     },
@@ -200,6 +200,16 @@
             "self-hosted"
           ],
           "description": "Open-vocabulary deployment platform or environment, such as AWS, GCP, Azure, or self-hosted."
+        },
+        "provider_request_id": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "msg_01A2B3C4D5E6F7G8H9J0K1L2M3",
+            "gen-1757332800-a1B2c3D4e5F6g7H8i9J0",
+            "req_0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+          ],
+          "description": "Identifier the serving provider assigned to the operation, copied verbatim from its response, such as a message, generation or request id. It lets the record be matched to the provider's usage export or invoice line item. Opaque to AUDR and never parsed. It MUST NOT contain prompt content or key material."
         }
       }
     },

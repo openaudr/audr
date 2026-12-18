@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Models regenerated from the specification 1.2.0 draft: `resource.provider_request_id` is
+  accepted and records default to `spec_version` 1.2.0.
+
 ## [0.2.0] - 2026-10-20
 
 ### Changed

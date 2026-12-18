@@ -2,7 +2,7 @@
 
 # Agent Usage Detail Record (AUDR)
 
-**Technical Specification · Version 1.1.0**
+**Technical Specification · Version 1.2.0-dev**
 
 A JSON record format for agent cost monitoring and monetization.
 
@@ -11,7 +11,7 @@ A JSON record format for agent cost monitoring and monetization.
 ## Attribution
 
 This document is a technical specification of the Agent Usage Detail Record
-v1.1.0 JSON Schema. Its field semantics, constraints, and requirement language
+v1.2.0-dev JSON Schema. Its field semantics, constraints, and requirement language
 are derived from the AUDR schema.
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHOULD**, **SHOULD NOT**,
@@ -67,7 +67,7 @@ Each emitted record has an independent `record_id` for deduplication and
 correction processing. Downstream rating components MAY use or ignore the
 asserted `cost` object according to its own billing configuration.
 
-**Schema ID**: `https://openaudr.dev/spec/v1.1.0/audr.schema.json`
+**Schema ID**: `https://openaudr.dev/spec/v1.2.0-dev/audr.schema.json`
 
 **Root type**: JSON object
 
@@ -347,6 +347,15 @@ provider that defines the tool, such as a toolkit, an action group or an MCP ser
 configuration key. `resource.name` is the bare tool name, unique within the
 namespace.
 
+`resource.provider_request_id` carries the identifier the serving provider assigned
+to the operation, such as an Anthropic message id, an OpenAI request id or an
+OpenRouter generation id, copied verbatim from the provider's response. It lets a
+record be matched to the provider's usage export or invoice line item, so a
+difference between metered and invoiced usage can be traced to the operations
+behind it. The value is opaque: a consumer compares it for equality and never
+parses it. It identifies the provider's operation, not the caller's run, and is
+therefore part of `resource` rather than `run`.
+
 ##### 3.4.7.1 JSON Example
 
 ```json
@@ -357,7 +366,8 @@ namespace.
   "operation": "generation",
   "modality": "text",
   "region": "us-east-1",
-  "deployment": "AWS"
+  "deployment": "AWS",
+  "provider_request_id": "msg_01A2B3C4D5E6F7G8H9J0K1L2M3"
 }
 ```
 
@@ -374,6 +384,7 @@ namespace.
 | `resource.key_name` | string | Optional | Credential label from the gateway registry. It MUST contain no key material, prefix, hash, or other secret substring. |
 | `resource.region` | string | Optional | Region affecting price and data residency. |
 | `resource.deployment` | string (min 1 chars) | Optional | Open-vocabulary deployment platform or environment, such as AWS, GCP, Azure, or self-hosted. |
+| `resource.provider_request_id` | string (min 1 chars) | Optional | Identifier the serving provider assigned to the operation, copied verbatim from its response, such as a message, generation or request id. It lets the record be matched to the provider's usage export or invoice line item. Opaque to AUDR and never parsed. It MUST NOT contain prompt content or key material. |
 
 <a id="run"></a>
 
@@ -625,6 +636,6 @@ sub-objects. These constraints are enforced by the schema's root `allOf`.
 
 | Status | Schema dialect | Record unit | Content model |
 | --- | --- | --- | --- |
-| **Versioned schema**<br>This document describes AUDR version 1.1.0. | **Draft 2020-12**<br>JSON Schema validation vocabulary. | **One operation**<br>Each record describes one metered event. | **Closed objects**<br>Unspecified properties are rejected except defined extensions. |
+| **Versioned schema**<br>This document describes AUDR version 1.2.0-dev. | **Draft 2020-12**<br>JSON Schema validation vocabulary. | **One operation**<br>Each record describes one metered event. | **Closed objects**<br>Unspecified properties are rejected except defined extensions. |
 
-Agent Usage Detail Record · Specification v1.1.0
+Agent Usage Detail Record · Specification v1.2.0-dev

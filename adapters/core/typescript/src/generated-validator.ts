@@ -4,7 +4,7 @@ import type { SchemaError } from './validate.js';
 
 const schema31 = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://openaudr.dev/spec/v1.1.0/audr.schema.json',
+  $id: 'https://openaudr.dev/spec/v1.2.0-dev/audr.schema.json',
   type: 'object',
   additionalProperties: false,
   required: [
@@ -65,6 +65,7 @@ const schema31 = {
         key_name: { type: 'string' },
         region: { type: 'string' },
         deployment: { type: 'string', minLength: 1 },
+        provider_request_id: { type: 'string', minLength: 1 },
       },
     },
     run: {
@@ -236,7 +237,7 @@ function validate20(
   data,
   { instancePath = '', parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {},
 ) {
-  /*# sourceURL="https://openaudr.dev/spec/v1.1.0/audr.schema.json" */ let vErrors = null;
+  /*# sourceURL="https://openaudr.dev/spec/v1.2.0-dev/audr.schema.json" */ let vErrors = null;
   let errors = 0;
   const evaluated0 = validate20.evaluated;
   if (evaluated0.dynamicProps) {
@@ -1765,8 +1766,46 @@ function validate20(
             errors++;
           }
         }
+        if (data23.provider_request_id !== undefined) {
+          let data33 = data23.provider_request_id;
+          if (typeof data33 === 'string') {
+            if (func2(data33) < 1) {
+              const err77 = {
+                instancePath: instancePath + '/resource/provider_request_id',
+                schemaPath: '#/properties/resource/properties/provider_request_id/minLength',
+                keyword: 'minLength',
+                params: { limit: 1 },
+                schema: 1,
+                parentSchema: schema31.properties.resource.properties.provider_request_id,
+                data: data33,
+              };
+              if (vErrors === null) {
+                vErrors = [err77];
+              } else {
+                vErrors.push(err77);
+              }
+              errors++;
+            }
+          } else {
+            const err78 = {
+              instancePath: instancePath + '/resource/provider_request_id',
+              schemaPath: '#/properties/resource/properties/provider_request_id/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.resource.properties.provider_request_id.type,
+              parentSchema: schema31.properties.resource.properties.provider_request_id,
+              data: data33,
+            };
+            if (vErrors === null) {
+              vErrors = [err78];
+            } else {
+              vErrors.push(err78);
+            }
+            errors++;
+          }
+        }
       } else {
-        const err77 = {
+        const err79 = {
           instancePath: instancePath + '/resource',
           schemaPath: '#/properties/resource/type',
           keyword: 'type',
@@ -1776,135 +1815,97 @@ function validate20(
           data: data23,
         };
         if (vErrors === null) {
-          vErrors = [err77];
+          vErrors = [err79];
         } else {
-          vErrors.push(err77);
+          vErrors.push(err79);
         }
         errors++;
       }
     }
     if (data.run !== undefined) {
-      let data33 = data.run;
-      if (data33 && typeof data33 == 'object' && !Array.isArray(data33)) {
-        if (data33.run_id === undefined) {
-          const err78 = {
+      let data34 = data.run;
+      if (data34 && typeof data34 == 'object' && !Array.isArray(data34)) {
+        if (data34.run_id === undefined) {
+          const err80 = {
             instancePath: instancePath + '/run',
             schemaPath: '#/properties/run/required',
             keyword: 'required',
             params: { missingProperty: 'run_id' },
             schema: schema31.properties.run.required,
             parentSchema: schema31.properties.run,
-            data: data33,
+            data: data34,
           };
           if (vErrors === null) {
-            vErrors = [err78];
+            vErrors = [err80];
           } else {
-            vErrors.push(err78);
+            vErrors.push(err80);
           }
           errors++;
         }
-        if (data33.span_id === undefined) {
-          const err79 = {
+        if (data34.span_id === undefined) {
+          const err81 = {
             instancePath: instancePath + '/run',
             schemaPath: '#/properties/run/required',
             keyword: 'required',
             params: { missingProperty: 'span_id' },
             schema: schema31.properties.run.required,
             parentSchema: schema31.properties.run,
-            data: data33,
+            data: data34,
           };
           if (vErrors === null) {
-            vErrors = [err79];
+            vErrors = [err81];
           } else {
-            vErrors.push(err79);
+            vErrors.push(err81);
           }
           errors++;
         }
-        for (const key4 in data33) {
+        for (const key4 in data34) {
           if (!func1.call(schema31.properties.run.properties, key4)) {
-            const err80 = {
+            const err82 = {
               instancePath: instancePath + '/run',
               schemaPath: '#/properties/run/additionalProperties',
               keyword: 'additionalProperties',
               params: { additionalProperty: key4 },
               schema: false,
               parentSchema: schema31.properties.run,
-              data: data33,
+              data: data34,
             };
             if (vErrors === null) {
-              vErrors = [err80];
+              vErrors = [err82];
             } else {
-              vErrors.push(err80);
+              vErrors.push(err82);
             }
             errors++;
           }
         }
-        if (data33.run_id !== undefined) {
-          let data34 = data33.run_id;
-          if (typeof data34 === 'string') {
-            if (func2(data34) > 64) {
-              const err81 = {
+        if (data34.run_id !== undefined) {
+          let data35 = data34.run_id;
+          if (typeof data35 === 'string') {
+            if (func2(data35) > 64) {
+              const err83 = {
                 instancePath: instancePath + '/run/run_id',
                 schemaPath: '#/properties/run/properties/run_id/maxLength',
                 keyword: 'maxLength',
                 params: { limit: 64 },
                 schema: 64,
                 parentSchema: schema31.properties.run.properties.run_id,
-                data: data34,
+                data: data35,
               };
               if (vErrors === null) {
-                vErrors = [err81];
+                vErrors = [err83];
               } else {
-                vErrors.push(err81);
+                vErrors.push(err83);
               }
               errors++;
             }
-            if (func2(data34) < 8) {
-              const err82 = {
+            if (func2(data35) < 8) {
+              const err84 = {
                 instancePath: instancePath + '/run/run_id',
                 schemaPath: '#/properties/run/properties/run_id/minLength',
                 keyword: 'minLength',
                 params: { limit: 8 },
                 schema: 8,
                 parentSchema: schema31.properties.run.properties.run_id,
-                data: data34,
-              };
-              if (vErrors === null) {
-                vErrors = [err82];
-              } else {
-                vErrors.push(err82);
-              }
-              errors++;
-            }
-          } else {
-            const err83 = {
-              instancePath: instancePath + '/run/run_id',
-              schemaPath: '#/properties/run/properties/run_id/type',
-              keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.run.properties.run_id.type,
-              parentSchema: schema31.properties.run.properties.run_id,
-              data: data34,
-            };
-            if (vErrors === null) {
-              vErrors = [err83];
-            } else {
-              vErrors.push(err83);
-            }
-            errors++;
-          }
-        }
-        if (data33.name !== undefined) {
-          let data35 = data33.name;
-          if (typeof data35 === 'string') {
-            if (func2(data35) < 1) {
-              const err84 = {
-                instancePath: instancePath + '/run/name',
-                schemaPath: '#/properties/run/properties/name/minLength',
-                keyword: 'minLength',
-                params: { limit: 1 },
-                schema: 1,
-                parentSchema: schema31.properties.run.properties.name,
                 data: data35,
               };
               if (vErrors === null) {
@@ -1916,12 +1917,12 @@ function validate20(
             }
           } else {
             const err85 = {
-              instancePath: instancePath + '/run/name',
-              schemaPath: '#/properties/run/properties/name/type',
+              instancePath: instancePath + '/run/run_id',
+              schemaPath: '#/properties/run/properties/run_id/type',
               keyword: 'type',
               params: { type: 'string' },
-              schema: schema31.properties.run.properties.name.type,
-              parentSchema: schema31.properties.run.properties.name,
+              schema: schema31.properties.run.properties.run_id.type,
+              parentSchema: schema31.properties.run.properties.run_id,
               data: data35,
             };
             if (vErrors === null) {
@@ -1932,17 +1933,17 @@ function validate20(
             errors++;
           }
         }
-        if (data33.span_id !== undefined) {
-          let data36 = data33.span_id;
+        if (data34.name !== undefined) {
+          let data36 = data34.name;
           if (typeof data36 === 'string') {
             if (func2(data36) < 1) {
               const err86 = {
-                instancePath: instancePath + '/run/span_id',
-                schemaPath: '#/properties/run/properties/span_id/minLength',
+                instancePath: instancePath + '/run/name',
+                schemaPath: '#/properties/run/properties/name/minLength',
                 keyword: 'minLength',
                 params: { limit: 1 },
                 schema: 1,
-                parentSchema: schema31.properties.run.properties.span_id,
+                parentSchema: schema31.properties.run.properties.name,
                 data: data36,
               };
               if (vErrors === null) {
@@ -1954,12 +1955,12 @@ function validate20(
             }
           } else {
             const err87 = {
-              instancePath: instancePath + '/run/span_id',
-              schemaPath: '#/properties/run/properties/span_id/type',
+              instancePath: instancePath + '/run/name',
+              schemaPath: '#/properties/run/properties/name/type',
               keyword: 'type',
               params: { type: 'string' },
-              schema: schema31.properties.run.properties.span_id.type,
-              parentSchema: schema31.properties.run.properties.span_id,
+              schema: schema31.properties.run.properties.name.type,
+              parentSchema: schema31.properties.run.properties.name,
               data: data36,
             };
             if (vErrors === null) {
@@ -1970,17 +1971,17 @@ function validate20(
             errors++;
           }
         }
-        if (data33.parent_span_id !== undefined) {
-          let data37 = data33.parent_span_id;
+        if (data34.span_id !== undefined) {
+          let data37 = data34.span_id;
           if (typeof data37 === 'string') {
             if (func2(data37) < 1) {
               const err88 = {
-                instancePath: instancePath + '/run/parent_span_id',
-                schemaPath: '#/properties/run/properties/parent_span_id/minLength',
+                instancePath: instancePath + '/run/span_id',
+                schemaPath: '#/properties/run/properties/span_id/minLength',
                 keyword: 'minLength',
                 params: { limit: 1 },
                 schema: 1,
-                parentSchema: schema31.properties.run.properties.parent_span_id,
+                parentSchema: schema31.properties.run.properties.span_id,
                 data: data37,
               };
               if (vErrors === null) {
@@ -1992,12 +1993,12 @@ function validate20(
             }
           } else {
             const err89 = {
-              instancePath: instancePath + '/run/parent_span_id',
-              schemaPath: '#/properties/run/properties/parent_span_id/type',
+              instancePath: instancePath + '/run/span_id',
+              schemaPath: '#/properties/run/properties/span_id/type',
               keyword: 'type',
               params: { type: 'string' },
-              schema: schema31.properties.run.properties.parent_span_id.type,
-              parentSchema: schema31.properties.run.properties.parent_span_id,
+              schema: schema31.properties.run.properties.span_id.type,
+              parentSchema: schema31.properties.run.properties.span_id,
               data: data37,
             };
             if (vErrors === null) {
@@ -2008,55 +2009,54 @@ function validate20(
             errors++;
           }
         }
-        if (data33.step !== undefined) {
-          let data38 = data33.step;
-          if (!(typeof data38 == 'number' && !(data38 % 1) && !isNaN(data38) && isFinite(data38))) {
-            const err90 = {
+        if (data34.parent_span_id !== undefined) {
+          let data38 = data34.parent_span_id;
+          if (typeof data38 === 'string') {
+            if (func2(data38) < 1) {
+              const err90 = {
+                instancePath: instancePath + '/run/parent_span_id',
+                schemaPath: '#/properties/run/properties/parent_span_id/minLength',
+                keyword: 'minLength',
+                params: { limit: 1 },
+                schema: 1,
+                parentSchema: schema31.properties.run.properties.parent_span_id,
+                data: data38,
+              };
+              if (vErrors === null) {
+                vErrors = [err90];
+              } else {
+                vErrors.push(err90);
+              }
+              errors++;
+            }
+          } else {
+            const err91 = {
+              instancePath: instancePath + '/run/parent_span_id',
+              schemaPath: '#/properties/run/properties/parent_span_id/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.run.properties.parent_span_id.type,
+              parentSchema: schema31.properties.run.properties.parent_span_id,
+              data: data38,
+            };
+            if (vErrors === null) {
+              vErrors = [err91];
+            } else {
+              vErrors.push(err91);
+            }
+            errors++;
+          }
+        }
+        if (data34.step !== undefined) {
+          let data39 = data34.step;
+          if (!(typeof data39 == 'number' && !(data39 % 1) && !isNaN(data39) && isFinite(data39))) {
+            const err92 = {
               instancePath: instancePath + '/run/step',
               schemaPath: '#/properties/run/properties/step/type',
               keyword: 'type',
               params: { type: 'integer' },
               schema: schema31.properties.run.properties.step.type,
               parentSchema: schema31.properties.run.properties.step,
-              data: data38,
-            };
-            if (vErrors === null) {
-              vErrors = [err90];
-            } else {
-              vErrors.push(err90);
-            }
-            errors++;
-          }
-          if (typeof data38 == 'number' && isFinite(data38)) {
-            if (data38 < 0 || isNaN(data38)) {
-              const err91 = {
-                instancePath: instancePath + '/run/step',
-                schemaPath: '#/properties/run/properties/step/minimum',
-                keyword: 'minimum',
-                params: { comparison: '>=', limit: 0 },
-                schema: 0,
-                parentSchema: schema31.properties.run.properties.step,
-                data: data38,
-              };
-              if (vErrors === null) {
-                vErrors = [err91];
-              } else {
-                vErrors.push(err91);
-              }
-              errors++;
-            }
-          }
-        }
-        if (data33.trace_id !== undefined) {
-          let data39 = data33.trace_id;
-          if (typeof data39 !== 'string') {
-            const err92 = {
-              instancePath: instancePath + '/run/trace_id',
-              schemaPath: '#/properties/run/properties/trace_id/type',
-              keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.run.properties.trace_id.type,
-              parentSchema: schema31.properties.run.properties.trace_id,
               data: data39,
             };
             if (vErrors === null) {
@@ -2066,55 +2066,56 @@ function validate20(
             }
             errors++;
           }
+          if (typeof data39 == 'number' && isFinite(data39)) {
+            if (data39 < 0 || isNaN(data39)) {
+              const err93 = {
+                instancePath: instancePath + '/run/step',
+                schemaPath: '#/properties/run/properties/step/minimum',
+                keyword: 'minimum',
+                params: { comparison: '>=', limit: 0 },
+                schema: 0,
+                parentSchema: schema31.properties.run.properties.step,
+                data: data39,
+              };
+              if (vErrors === null) {
+                vErrors = [err93];
+              } else {
+                vErrors.push(err93);
+              }
+              errors++;
+            }
+          }
         }
-        if (data33.run_type !== undefined) {
-          let data40 = data33.run_type;
-          if (!(data40 === 'agent_run' || data40 === 'workflow' || data40 === 'single_call')) {
-            const err93 = {
+        if (data34.trace_id !== undefined) {
+          let data40 = data34.trace_id;
+          if (typeof data40 !== 'string') {
+            const err94 = {
+              instancePath: instancePath + '/run/trace_id',
+              schemaPath: '#/properties/run/properties/trace_id/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.run.properties.trace_id.type,
+              parentSchema: schema31.properties.run.properties.trace_id,
+              data: data40,
+            };
+            if (vErrors === null) {
+              vErrors = [err94];
+            } else {
+              vErrors.push(err94);
+            }
+            errors++;
+          }
+        }
+        if (data34.run_type !== undefined) {
+          let data41 = data34.run_type;
+          if (!(data41 === 'agent_run' || data41 === 'workflow' || data41 === 'single_call')) {
+            const err95 = {
               instancePath: instancePath + '/run/run_type',
               schemaPath: '#/properties/run/properties/run_type/enum',
               keyword: 'enum',
               params: { allowedValues: schema31.properties.run.properties.run_type.enum },
               schema: schema31.properties.run.properties.run_type.enum,
               parentSchema: schema31.properties.run.properties.run_type,
-              data: data40,
-            };
-            if (vErrors === null) {
-              vErrors = [err93];
-            } else {
-              vErrors.push(err93);
-            }
-            errors++;
-          }
-        }
-        if (data33.error_code !== undefined) {
-          let data41 = data33.error_code;
-          if (typeof data41 === 'string') {
-            if (func2(data41) < 1) {
-              const err94 = {
-                instancePath: instancePath + '/run/error_code',
-                schemaPath: '#/properties/run/properties/error_code/minLength',
-                keyword: 'minLength',
-                params: { limit: 1 },
-                schema: 1,
-                parentSchema: schema31.properties.run.properties.error_code,
-                data: data41,
-              };
-              if (vErrors === null) {
-                vErrors = [err94];
-              } else {
-                vErrors.push(err94);
-              }
-              errors++;
-            }
-          } else {
-            const err95 = {
-              instancePath: instancePath + '/run/error_code',
-              schemaPath: '#/properties/run/properties/error_code/type',
-              keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.run.properties.error_code.type,
-              parentSchema: schema31.properties.run.properties.error_code,
               data: data41,
             };
             if (vErrors === null) {
@@ -2125,17 +2126,17 @@ function validate20(
             errors++;
           }
         }
-        if (data33.error_reason !== undefined) {
-          let data42 = data33.error_reason;
+        if (data34.error_code !== undefined) {
+          let data42 = data34.error_code;
           if (typeof data42 === 'string') {
-            if (func2(data42) > 32) {
+            if (func2(data42) < 1) {
               const err96 = {
-                instancePath: instancePath + '/run/error_reason',
-                schemaPath: '#/properties/run/properties/error_reason/maxLength',
-                keyword: 'maxLength',
-                params: { limit: 32 },
-                schema: 32,
-                parentSchema: schema31.properties.run.properties.error_reason,
+                instancePath: instancePath + '/run/error_code',
+                schemaPath: '#/properties/run/properties/error_code/minLength',
+                keyword: 'minLength',
+                params: { limit: 1 },
+                schema: 1,
+                parentSchema: schema31.properties.run.properties.error_code,
                 data: data42,
               };
               if (vErrors === null) {
@@ -2147,12 +2148,12 @@ function validate20(
             }
           } else {
             const err97 = {
-              instancePath: instancePath + '/run/error_reason',
-              schemaPath: '#/properties/run/properties/error_reason/type',
+              instancePath: instancePath + '/run/error_code',
+              schemaPath: '#/properties/run/properties/error_code/type',
               keyword: 'type',
               params: { type: 'string' },
-              schema: schema31.properties.run.properties.error_reason.type,
-              parentSchema: schema31.properties.run.properties.error_reason,
+              schema: schema31.properties.run.properties.error_code.type,
+              parentSchema: schema31.properties.run.properties.error_code,
               data: data42,
             };
             if (vErrors === null) {
@@ -2163,146 +2164,137 @@ function validate20(
             errors++;
           }
         }
-        if (data33.outcome !== undefined) {
-          let data43 = data33.outcome;
+        if (data34.error_reason !== undefined) {
+          let data43 = data34.error_reason;
+          if (typeof data43 === 'string') {
+            if (func2(data43) > 32) {
+              const err98 = {
+                instancePath: instancePath + '/run/error_reason',
+                schemaPath: '#/properties/run/properties/error_reason/maxLength',
+                keyword: 'maxLength',
+                params: { limit: 32 },
+                schema: 32,
+                parentSchema: schema31.properties.run.properties.error_reason,
+                data: data43,
+              };
+              if (vErrors === null) {
+                vErrors = [err98];
+              } else {
+                vErrors.push(err98);
+              }
+              errors++;
+            }
+          } else {
+            const err99 = {
+              instancePath: instancePath + '/run/error_reason',
+              schemaPath: '#/properties/run/properties/error_reason/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.run.properties.error_reason.type,
+              parentSchema: schema31.properties.run.properties.error_reason,
+              data: data43,
+            };
+            if (vErrors === null) {
+              vErrors = [err99];
+            } else {
+              vErrors.push(err99);
+            }
+            errors++;
+          }
+        }
+        if (data34.outcome !== undefined) {
+          let data44 = data34.outcome;
           if (!(
-            data43 === 'resolved' ||
-            data43 === 'escalated' ||
-            data43 === 'abandoned' ||
-            data43 === 'failed'
+            data44 === 'resolved' ||
+            data44 === 'escalated' ||
+            data44 === 'abandoned' ||
+            data44 === 'failed'
           )) {
-            const err98 = {
+            const err100 = {
               instancePath: instancePath + '/run/outcome',
               schemaPath: '#/properties/run/properties/outcome/enum',
               keyword: 'enum',
               params: { allowedValues: schema31.properties.run.properties.outcome.enum },
               schema: schema31.properties.run.properties.outcome.enum,
               parentSchema: schema31.properties.run.properties.outcome,
-              data: data43,
+              data: data44,
             };
             if (vErrors === null) {
-              vErrors = [err98];
+              vErrors = [err100];
             } else {
-              vErrors.push(err98);
+              vErrors.push(err100);
             }
             errors++;
           }
         }
       } else {
-        const err99 = {
+        const err101 = {
           instancePath: instancePath + '/run',
           schemaPath: '#/properties/run/type',
           keyword: 'type',
           params: { type: 'object' },
           schema: schema31.properties.run.type,
           parentSchema: schema31.properties.run,
-          data: data33,
+          data: data34,
         };
         if (vErrors === null) {
-          vErrors = [err99];
+          vErrors = [err101];
         } else {
-          vErrors.push(err99);
+          vErrors.push(err101);
         }
         errors++;
       }
     }
     if (data.attribution !== undefined) {
-      let data44 = data.attribution;
-      const _errs97 = errors;
+      let data45 = data.attribution;
+      const _errs99 = errors;
       let valid22 = true;
-      const _errs98 = errors;
-      if (data44 && typeof data44 == 'object' && !Array.isArray(data44)) {
+      const _errs100 = errors;
+      if (data45 && typeof data45 == 'object' && !Array.isArray(data45)) {
         let missing9;
-        if (data44.environment === undefined && (missing9 = 'environment')) {
-          const err100 = {};
+        if (data45.environment === undefined && (missing9 = 'environment')) {
+          const err102 = {};
           if (vErrors === null) {
-            vErrors = [err100];
+            vErrors = [err102];
           } else {
-            vErrors.push(err100);
+            vErrors.push(err102);
           }
           errors++;
         } else {
-          if (data44.environment !== undefined) {
-            if ('production' !== data44.environment) {
-              const err101 = {};
+          if (data45.environment !== undefined) {
+            if ('production' !== data45.environment) {
+              const err103 = {};
               if (vErrors === null) {
-                vErrors = [err101];
+                vErrors = [err103];
               } else {
-                vErrors.push(err101);
+                vErrors.push(err103);
               }
               errors++;
             }
           }
         }
       }
-      var _valid2 = _errs98 === errors;
-      errors = _errs97;
+      var _valid2 = _errs100 === errors;
+      errors = _errs99;
       if (vErrors !== null) {
-        if (_errs97) {
-          vErrors.length = _errs97;
+        if (_errs99) {
+          vErrors.length = _errs99;
         } else {
           vErrors = null;
         }
       }
       if (_valid2) {
-        const _errs100 = errors;
-        if (data44 && typeof data44 == 'object' && !Array.isArray(data44)) {
-          if (data44.account_id === undefined) {
-            const err102 = {
+        const _errs102 = errors;
+        if (data45 && typeof data45 == 'object' && !Array.isArray(data45)) {
+          if (data45.account_id === undefined) {
+            const err104 = {
               instancePath: instancePath + '/attribution',
               schemaPath: '#/properties/attribution/allOf/0/then/required',
               keyword: 'required',
               params: { missingProperty: 'account_id' },
               schema: schema31.properties.attribution.allOf[0].then.required,
               parentSchema: schema31.properties.attribution.allOf[0].then,
-              data: data44,
-            };
-            if (vErrors === null) {
-              vErrors = [err102];
-            } else {
-              vErrors.push(err102);
-            }
-            errors++;
-          }
-        }
-        var _valid2 = _errs100 === errors;
-        valid22 = _valid2;
-      }
-      if (!valid22) {
-        const err103 = {
-          instancePath: instancePath + '/attribution',
-          schemaPath: '#/properties/attribution/allOf/0/if',
-          keyword: 'if',
-          params: { failingKeyword: 'then' },
-          schema: schema31.properties.attribution.allOf[0].if,
-          parentSchema: schema31.properties.attribution.allOf[0],
-          data: data44,
-        };
-        if (vErrors === null) {
-          vErrors = [err103];
-        } else {
-          vErrors.push(err103);
-        }
-        errors++;
-      }
-      if (data44 && typeof data44 == 'object' && !Array.isArray(data44)) {
-        for (const key5 in data44) {
-          if (!(
-            key5 === 'environment' ||
-            key5 === 'user_id' ||
-            key5 === 'account_id' ||
-            key5 === 'subscription_id' ||
-            key5 === 'feature_id' ||
-            key5 === 'labels'
-          )) {
-            const err104 = {
-              instancePath: instancePath + '/attribution',
-              schemaPath: '#/properties/attribution/additionalProperties',
-              keyword: 'additionalProperties',
-              params: { additionalProperty: key5 },
-              schema: false,
-              parentSchema: schema31.properties.attribution,
-              data: data44,
+              data: data45,
             };
             if (vErrors === null) {
               vErrors = [err104];
@@ -2312,45 +2304,44 @@ function validate20(
             errors++;
           }
         }
-        if (data44.environment !== undefined) {
-          let data46 = data44.environment;
-          if (!(
-            data46 === 'production' ||
-            data46 === 'staging' ||
-            data46 === 'development' ||
-            data46 === 'test' ||
-            data46 === 'evaluation'
-          )) {
-            const err105 = {
-              instancePath: instancePath + '/attribution/environment',
-              schemaPath: '#/properties/attribution/properties/environment/enum',
-              keyword: 'enum',
-              params: {
-                allowedValues: schema31.properties.attribution.properties.environment.enum,
-              },
-              schema: schema31.properties.attribution.properties.environment.enum,
-              parentSchema: schema31.properties.attribution.properties.environment,
-              data: data46,
-            };
-            if (vErrors === null) {
-              vErrors = [err105];
-            } else {
-              vErrors.push(err105);
-            }
-            errors++;
-          }
+        var _valid2 = _errs102 === errors;
+        valid22 = _valid2;
+      }
+      if (!valid22) {
+        const err105 = {
+          instancePath: instancePath + '/attribution',
+          schemaPath: '#/properties/attribution/allOf/0/if',
+          keyword: 'if',
+          params: { failingKeyword: 'then' },
+          schema: schema31.properties.attribution.allOf[0].if,
+          parentSchema: schema31.properties.attribution.allOf[0],
+          data: data45,
+        };
+        if (vErrors === null) {
+          vErrors = [err105];
+        } else {
+          vErrors.push(err105);
         }
-        if (data44.user_id !== undefined) {
-          let data47 = data44.user_id;
-          if (typeof data47 !== 'string') {
+        errors++;
+      }
+      if (data45 && typeof data45 == 'object' && !Array.isArray(data45)) {
+        for (const key5 in data45) {
+          if (!(
+            key5 === 'environment' ||
+            key5 === 'user_id' ||
+            key5 === 'account_id' ||
+            key5 === 'subscription_id' ||
+            key5 === 'feature_id' ||
+            key5 === 'labels'
+          )) {
             const err106 = {
-              instancePath: instancePath + '/attribution/user_id',
-              schemaPath: '#/properties/attribution/properties/user_id/type',
-              keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.attribution.properties.user_id.type,
-              parentSchema: schema31.properties.attribution.properties.user_id,
-              data: data47,
+              instancePath: instancePath + '/attribution',
+              schemaPath: '#/properties/attribution/additionalProperties',
+              keyword: 'additionalProperties',
+              params: { additionalProperty: key5 },
+              schema: false,
+              parentSchema: schema31.properties.attribution,
+              data: data45,
             };
             if (vErrors === null) {
               vErrors = [err106];
@@ -2360,34 +2351,44 @@ function validate20(
             errors++;
           }
         }
-        if (data44.account_id !== undefined) {
-          let data48 = data44.account_id;
-          if (typeof data48 === 'string') {
-            if (func2(data48) < 1) {
-              const err107 = {
-                instancePath: instancePath + '/attribution/account_id',
-                schemaPath: '#/properties/attribution/properties/account_id/minLength',
-                keyword: 'minLength',
-                params: { limit: 1 },
-                schema: 1,
-                parentSchema: schema31.properties.attribution.properties.account_id,
-                data: data48,
-              };
-              if (vErrors === null) {
-                vErrors = [err107];
-              } else {
-                vErrors.push(err107);
-              }
-              errors++;
+        if (data45.environment !== undefined) {
+          let data47 = data45.environment;
+          if (!(
+            data47 === 'production' ||
+            data47 === 'staging' ||
+            data47 === 'development' ||
+            data47 === 'test' ||
+            data47 === 'evaluation'
+          )) {
+            const err107 = {
+              instancePath: instancePath + '/attribution/environment',
+              schemaPath: '#/properties/attribution/properties/environment/enum',
+              keyword: 'enum',
+              params: {
+                allowedValues: schema31.properties.attribution.properties.environment.enum,
+              },
+              schema: schema31.properties.attribution.properties.environment.enum,
+              parentSchema: schema31.properties.attribution.properties.environment,
+              data: data47,
+            };
+            if (vErrors === null) {
+              vErrors = [err107];
+            } else {
+              vErrors.push(err107);
             }
-          } else {
+            errors++;
+          }
+        }
+        if (data45.user_id !== undefined) {
+          let data48 = data45.user_id;
+          if (typeof data48 !== 'string') {
             const err108 = {
-              instancePath: instancePath + '/attribution/account_id',
-              schemaPath: '#/properties/attribution/properties/account_id/type',
+              instancePath: instancePath + '/attribution/user_id',
+              schemaPath: '#/properties/attribution/properties/user_id/type',
               keyword: 'type',
               params: { type: 'string' },
-              schema: schema31.properties.attribution.properties.account_id.type,
-              parentSchema: schema31.properties.attribution.properties.account_id,
+              schema: schema31.properties.attribution.properties.user_id.type,
+              parentSchema: schema31.properties.attribution.properties.user_id,
               data: data48,
             };
             if (vErrors === null) {
@@ -2398,54 +2399,54 @@ function validate20(
             errors++;
           }
         }
-        if (data44.subscription_id !== undefined) {
-          let data49 = data44.subscription_id;
-          if (typeof data49 !== 'string') {
-            const err109 = {
+        if (data45.account_id !== undefined) {
+          let data49 = data45.account_id;
+          if (typeof data49 === 'string') {
+            if (func2(data49) < 1) {
+              const err109 = {
+                instancePath: instancePath + '/attribution/account_id',
+                schemaPath: '#/properties/attribution/properties/account_id/minLength',
+                keyword: 'minLength',
+                params: { limit: 1 },
+                schema: 1,
+                parentSchema: schema31.properties.attribution.properties.account_id,
+                data: data49,
+              };
+              if (vErrors === null) {
+                vErrors = [err109];
+              } else {
+                vErrors.push(err109);
+              }
+              errors++;
+            }
+          } else {
+            const err110 = {
+              instancePath: instancePath + '/attribution/account_id',
+              schemaPath: '#/properties/attribution/properties/account_id/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.attribution.properties.account_id.type,
+              parentSchema: schema31.properties.attribution.properties.account_id,
+              data: data49,
+            };
+            if (vErrors === null) {
+              vErrors = [err110];
+            } else {
+              vErrors.push(err110);
+            }
+            errors++;
+          }
+        }
+        if (data45.subscription_id !== undefined) {
+          let data50 = data45.subscription_id;
+          if (typeof data50 !== 'string') {
+            const err111 = {
               instancePath: instancePath + '/attribution/subscription_id',
               schemaPath: '#/properties/attribution/properties/subscription_id/type',
               keyword: 'type',
               params: { type: 'string' },
               schema: schema31.properties.attribution.properties.subscription_id.type,
               parentSchema: schema31.properties.attribution.properties.subscription_id,
-              data: data49,
-            };
-            if (vErrors === null) {
-              vErrors = [err109];
-            } else {
-              vErrors.push(err109);
-            }
-            errors++;
-          }
-        }
-        if (data44.feature_id !== undefined) {
-          let data50 = data44.feature_id;
-          if (typeof data50 === 'string') {
-            if (func2(data50) < 1) {
-              const err110 = {
-                instancePath: instancePath + '/attribution/feature_id',
-                schemaPath: '#/properties/attribution/properties/feature_id/minLength',
-                keyword: 'minLength',
-                params: { limit: 1 },
-                schema: 1,
-                parentSchema: schema31.properties.attribution.properties.feature_id,
-                data: data50,
-              };
-              if (vErrors === null) {
-                vErrors = [err110];
-              } else {
-                vErrors.push(err110);
-              }
-              errors++;
-            }
-          } else {
-            const err111 = {
-              instancePath: instancePath + '/attribution/feature_id',
-              schemaPath: '#/properties/attribution/properties/feature_id/type',
-              keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.attribution.properties.feature_id.type,
-              parentSchema: schema31.properties.attribution.properties.feature_id,
               data: data50,
             };
             if (vErrors === null) {
@@ -2456,17 +2457,17 @@ function validate20(
             errors++;
           }
         }
-        if (data44.labels !== undefined) {
-          let data51 = data44.labels;
-          if (data51 && typeof data51 == 'object' && !Array.isArray(data51)) {
-            if (Object.keys(data51).length > 20) {
+        if (data45.feature_id !== undefined) {
+          let data51 = data45.feature_id;
+          if (typeof data51 === 'string') {
+            if (func2(data51) < 1) {
               const err112 = {
-                instancePath: instancePath + '/attribution/labels',
-                schemaPath: '#/properties/attribution/properties/labels/maxProperties',
-                keyword: 'maxProperties',
-                params: { limit: 20 },
-                schema: 20,
-                parentSchema: schema31.properties.attribution.properties.labels,
+                instancePath: instancePath + '/attribution/feature_id',
+                schemaPath: '#/properties/attribution/properties/feature_id/minLength',
+                keyword: 'minLength',
+                params: { limit: 1 },
+                schema: 1,
+                parentSchema: schema31.properties.attribution.properties.feature_id,
                 data: data51,
               };
               if (vErrors === null) {
@@ -2476,11 +2477,49 @@ function validate20(
               }
               errors++;
             }
-            for (const key6 in data51) {
-              const _errs113 = errors;
+          } else {
+            const err113 = {
+              instancePath: instancePath + '/attribution/feature_id',
+              schemaPath: '#/properties/attribution/properties/feature_id/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.attribution.properties.feature_id.type,
+              parentSchema: schema31.properties.attribution.properties.feature_id,
+              data: data51,
+            };
+            if (vErrors === null) {
+              vErrors = [err113];
+            } else {
+              vErrors.push(err113);
+            }
+            errors++;
+          }
+        }
+        if (data45.labels !== undefined) {
+          let data52 = data45.labels;
+          if (data52 && typeof data52 == 'object' && !Array.isArray(data52)) {
+            if (Object.keys(data52).length > 20) {
+              const err114 = {
+                instancePath: instancePath + '/attribution/labels',
+                schemaPath: '#/properties/attribution/properties/labels/maxProperties',
+                keyword: 'maxProperties',
+                params: { limit: 20 },
+                schema: 20,
+                parentSchema: schema31.properties.attribution.properties.labels,
+                data: data52,
+              };
+              if (vErrors === null) {
+                vErrors = [err114];
+              } else {
+                vErrors.push(err114);
+              }
+              errors++;
+            }
+            for (const key6 in data52) {
+              const _errs115 = errors;
               if (typeof key6 === 'string') {
                 if (func2(key6) > 64) {
-                  const err113 = {
+                  const err115 = {
                     instancePath: instancePath + '/attribution/labels',
                     schemaPath:
                       '#/properties/attribution/properties/labels/propertyNames/maxLength',
@@ -2492,14 +2531,14 @@ function validate20(
                     propertyName: key6,
                   };
                   if (vErrors === null) {
-                    vErrors = [err113];
+                    vErrors = [err115];
                   } else {
-                    vErrors.push(err113);
+                    vErrors.push(err115);
                   }
                   errors++;
                 }
                 if (!pattern8.test(key6)) {
-                  const err114 = {
+                  const err116 = {
                     instancePath: instancePath + '/attribution/labels',
                     schemaPath: '#/properties/attribution/properties/labels/propertyNames/pattern',
                     keyword: 'pattern',
@@ -2510,37 +2549,37 @@ function validate20(
                     propertyName: key6,
                   };
                   if (vErrors === null) {
-                    vErrors = [err114];
+                    vErrors = [err116];
                   } else {
-                    vErrors.push(err114);
+                    vErrors.push(err116);
                   }
                   errors++;
                 }
               }
-              var valid25 = _errs113 === errors;
+              var valid25 = _errs115 === errors;
               if (!valid25) {
-                const err115 = {
+                const err117 = {
                   instancePath: instancePath + '/attribution/labels',
                   schemaPath: '#/properties/attribution/properties/labels/propertyNames',
                   keyword: 'propertyNames',
                   params: { propertyName: key6 },
                   schema: schema31.properties.attribution.properties.labels.propertyNames,
                   parentSchema: schema31.properties.attribution.properties.labels,
-                  data: data51,
+                  data: data52,
                 };
                 if (vErrors === null) {
-                  vErrors = [err115];
+                  vErrors = [err117];
                 } else {
-                  vErrors.push(err115);
+                  vErrors.push(err117);
                 }
                 errors++;
               }
             }
-            for (const key7 in data51) {
-              let data52 = data51[key7];
-              if (typeof data52 === 'string') {
-                if (func2(data52) > 256) {
-                  const err116 = {
+            for (const key7 in data52) {
+              let data53 = data52[key7];
+              if (typeof data53 === 'string') {
+                if (func2(data53) > 256) {
+                  const err118 = {
                     instancePath:
                       instancePath +
                       '/attribution/labels/' +
@@ -2552,17 +2591,17 @@ function validate20(
                     schema: 256,
                     parentSchema:
                       schema31.properties.attribution.properties.labels.additionalProperties,
-                    data: data52,
+                    data: data53,
                   };
                   if (vErrors === null) {
-                    vErrors = [err116];
+                    vErrors = [err118];
                   } else {
-                    vErrors.push(err116);
+                    vErrors.push(err118);
                   }
                   errors++;
                 }
               } else {
-                const err117 = {
+                const err119 = {
                   instancePath:
                     instancePath +
                     '/attribution/labels/' +
@@ -2575,65 +2614,25 @@ function validate20(
                     schema31.properties.attribution.properties.labels.additionalProperties.type,
                   parentSchema:
                     schema31.properties.attribution.properties.labels.additionalProperties,
-                  data: data52,
+                  data: data53,
                 };
                 if (vErrors === null) {
-                  vErrors = [err117];
+                  vErrors = [err119];
                 } else {
-                  vErrors.push(err117);
+                  vErrors.push(err119);
                 }
                 errors++;
               }
             }
           } else {
-            const err118 = {
+            const err120 = {
               instancePath: instancePath + '/attribution/labels',
               schemaPath: '#/properties/attribution/properties/labels/type',
               keyword: 'type',
               params: { type: 'object' },
               schema: schema31.properties.attribution.properties.labels.type,
               parentSchema: schema31.properties.attribution.properties.labels,
-              data: data51,
-            };
-            if (vErrors === null) {
-              vErrors = [err118];
-            } else {
-              vErrors.push(err118);
-            }
-            errors++;
-          }
-        }
-      } else {
-        const err119 = {
-          instancePath: instancePath + '/attribution',
-          schemaPath: '#/properties/attribution/type',
-          keyword: 'type',
-          params: { type: 'object' },
-          schema: schema31.properties.attribution.type,
-          parentSchema: schema31.properties.attribution,
-          data: data44,
-        };
-        if (vErrors === null) {
-          vErrors = [err119];
-        } else {
-          vErrors.push(err119);
-        }
-        errors++;
-      }
-    }
-    if (data.usage !== undefined) {
-      let data53 = data.usage;
-      if (data53 && typeof data53 == 'object' && !Array.isArray(data53)) {
-        for (const key8 in data53) {
-          if (!(key8 === 'llm' || key8 === 'tool')) {
-            const err120 = {
-              instancePath: instancePath + '/usage',
-              schemaPath: '#/properties/usage/additionalProperties',
-              keyword: 'additionalProperties',
-              params: { additionalProperty: key8 },
-              schema: false,
-              parentSchema: schema31.properties.usage,
-              data: data53,
+              data: data52,
             };
             if (vErrors === null) {
               vErrors = [err120];
@@ -2643,94 +2642,90 @@ function validate20(
             errors++;
           }
         }
-        if (data53.llm !== undefined) {
-          let data54 = data53.llm;
-          if (data54 && typeof data54 == 'object' && !Array.isArray(data54)) {
-            if (Object.keys(data54).length < 1) {
-              const err121 = {
+      } else {
+        const err121 = {
+          instancePath: instancePath + '/attribution',
+          schemaPath: '#/properties/attribution/type',
+          keyword: 'type',
+          params: { type: 'object' },
+          schema: schema31.properties.attribution.type,
+          parentSchema: schema31.properties.attribution,
+          data: data45,
+        };
+        if (vErrors === null) {
+          vErrors = [err121];
+        } else {
+          vErrors.push(err121);
+        }
+        errors++;
+      }
+    }
+    if (data.usage !== undefined) {
+      let data54 = data.usage;
+      if (data54 && typeof data54 == 'object' && !Array.isArray(data54)) {
+        for (const key8 in data54) {
+          if (!(key8 === 'llm' || key8 === 'tool')) {
+            const err122 = {
+              instancePath: instancePath + '/usage',
+              schemaPath: '#/properties/usage/additionalProperties',
+              keyword: 'additionalProperties',
+              params: { additionalProperty: key8 },
+              schema: false,
+              parentSchema: schema31.properties.usage,
+              data: data54,
+            };
+            if (vErrors === null) {
+              vErrors = [err122];
+            } else {
+              vErrors.push(err122);
+            }
+            errors++;
+          }
+        }
+        if (data54.llm !== undefined) {
+          let data55 = data54.llm;
+          if (data55 && typeof data55 == 'object' && !Array.isArray(data55)) {
+            if (Object.keys(data55).length < 1) {
+              const err123 = {
                 instancePath: instancePath + '/usage/llm',
                 schemaPath: '#/properties/usage/properties/llm/minProperties',
                 keyword: 'minProperties',
                 params: { limit: 1 },
                 schema: 1,
                 parentSchema: schema31.properties.usage.properties.llm,
-                data: data54,
+                data: data55,
               };
               if (vErrors === null) {
-                vErrors = [err121];
+                vErrors = [err123];
               } else {
-                vErrors.push(err121);
+                vErrors.push(err123);
               }
               errors++;
             }
-            for (const key9 in data54) {
+            for (const key9 in data55) {
               if (!(
                 func1.call(schema31.properties.usage.properties.llm.properties, key9) ||
                 pattern9.test(key9)
               )) {
-                const err122 = {
+                const err124 = {
                   instancePath: instancePath + '/usage/llm',
                   schemaPath: '#/properties/usage/properties/llm/additionalProperties',
                   keyword: 'additionalProperties',
                   params: { additionalProperty: key9 },
                   schema: false,
                   parentSchema: schema31.properties.usage.properties.llm,
-                  data: data54,
-                };
-                if (vErrors === null) {
-                  vErrors = [err122];
-                } else {
-                  vErrors.push(err122);
-                }
-                errors++;
-              }
-            }
-            if (data54.input_tokens !== undefined) {
-              let data55 = data54.input_tokens;
-              if (!(
-                typeof data55 == 'number' &&
-                !(data55 % 1) &&
-                !isNaN(data55) &&
-                isFinite(data55)
-              )) {
-                const err123 = {
-                  instancePath: instancePath + '/usage/llm/input_tokens',
-                  schemaPath: '#/properties/usage/properties/llm/properties/input_tokens/type',
-                  keyword: 'type',
-                  params: { type: 'integer' },
-                  schema: schema31.properties.usage.properties.llm.properties.input_tokens.type,
-                  parentSchema: schema31.properties.usage.properties.llm.properties.input_tokens,
                   data: data55,
                 };
                 if (vErrors === null) {
-                  vErrors = [err123];
+                  vErrors = [err124];
                 } else {
-                  vErrors.push(err123);
+                  vErrors.push(err124);
                 }
                 errors++;
               }
-              if (typeof data55 == 'number' && isFinite(data55)) {
-                if (data55 < 0 || isNaN(data55)) {
-                  const err124 = {
-                    instancePath: instancePath + '/usage/llm/input_tokens',
-                    schemaPath: '#/properties/usage/properties/llm/properties/input_tokens/minimum',
-                    keyword: 'minimum',
-                    params: { comparison: '>=', limit: 0 },
-                    schema: 0,
-                    parentSchema: schema31.properties.usage.properties.llm.properties.input_tokens,
-                    data: data55,
-                  };
-                  if (vErrors === null) {
-                    vErrors = [err124];
-                  } else {
-                    vErrors.push(err124);
-                  }
-                  errors++;
-                }
-              }
             }
-            if (data54.output_tokens !== undefined) {
-              let data56 = data54.output_tokens;
+            if (data55.input_tokens !== undefined) {
+              let data56 = data55.input_tokens;
               if (!(
                 typeof data56 == 'number' &&
                 !(data56 % 1) &&
@@ -2738,12 +2733,12 @@ function validate20(
                 isFinite(data56)
               )) {
                 const err125 = {
-                  instancePath: instancePath + '/usage/llm/output_tokens',
-                  schemaPath: '#/properties/usage/properties/llm/properties/output_tokens/type',
+                  instancePath: instancePath + '/usage/llm/input_tokens',
+                  schemaPath: '#/properties/usage/properties/llm/properties/input_tokens/type',
                   keyword: 'type',
                   params: { type: 'integer' },
-                  schema: schema31.properties.usage.properties.llm.properties.output_tokens.type,
-                  parentSchema: schema31.properties.usage.properties.llm.properties.output_tokens,
+                  schema: schema31.properties.usage.properties.llm.properties.input_tokens.type,
+                  parentSchema: schema31.properties.usage.properties.llm.properties.input_tokens,
                   data: data56,
                 };
                 if (vErrors === null) {
@@ -2756,13 +2751,12 @@ function validate20(
               if (typeof data56 == 'number' && isFinite(data56)) {
                 if (data56 < 0 || isNaN(data56)) {
                   const err126 = {
-                    instancePath: instancePath + '/usage/llm/output_tokens',
-                    schemaPath:
-                      '#/properties/usage/properties/llm/properties/output_tokens/minimum',
+                    instancePath: instancePath + '/usage/llm/input_tokens',
+                    schemaPath: '#/properties/usage/properties/llm/properties/input_tokens/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema: schema31.properties.usage.properties.llm.properties.output_tokens,
+                    parentSchema: schema31.properties.usage.properties.llm.properties.input_tokens,
                     data: data56,
                   };
                   if (vErrors === null) {
@@ -2774,8 +2768,8 @@ function validate20(
                 }
               }
             }
-            if (data54.cache_read_tokens !== undefined) {
-              let data57 = data54.cache_read_tokens;
+            if (data55.output_tokens !== undefined) {
+              let data57 = data55.output_tokens;
               if (!(
                 typeof data57 == 'number' &&
                 !(data57 % 1) &&
@@ -2783,14 +2777,12 @@ function validate20(
                 isFinite(data57)
               )) {
                 const err127 = {
-                  instancePath: instancePath + '/usage/llm/cache_read_tokens',
-                  schemaPath: '#/properties/usage/properties/llm/properties/cache_read_tokens/type',
+                  instancePath: instancePath + '/usage/llm/output_tokens',
+                  schemaPath: '#/properties/usage/properties/llm/properties/output_tokens/type',
                   keyword: 'type',
                   params: { type: 'integer' },
-                  schema:
-                    schema31.properties.usage.properties.llm.properties.cache_read_tokens.type,
-                  parentSchema:
-                    schema31.properties.usage.properties.llm.properties.cache_read_tokens,
+                  schema: schema31.properties.usage.properties.llm.properties.output_tokens.type,
+                  parentSchema: schema31.properties.usage.properties.llm.properties.output_tokens,
                   data: data57,
                 };
                 if (vErrors === null) {
@@ -2803,14 +2795,13 @@ function validate20(
               if (typeof data57 == 'number' && isFinite(data57)) {
                 if (data57 < 0 || isNaN(data57)) {
                   const err128 = {
-                    instancePath: instancePath + '/usage/llm/cache_read_tokens',
+                    instancePath: instancePath + '/usage/llm/output_tokens',
                     schemaPath:
-                      '#/properties/usage/properties/llm/properties/cache_read_tokens/minimum',
+                      '#/properties/usage/properties/llm/properties/output_tokens/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema:
-                      schema31.properties.usage.properties.llm.properties.cache_read_tokens,
+                    parentSchema: schema31.properties.usage.properties.llm.properties.output_tokens,
                     data: data57,
                   };
                   if (vErrors === null) {
@@ -2822,8 +2813,8 @@ function validate20(
                 }
               }
             }
-            if (data54.cache_write_tokens !== undefined) {
-              let data58 = data54.cache_write_tokens;
+            if (data55.cache_read_tokens !== undefined) {
+              let data58 = data55.cache_read_tokens;
               if (!(
                 typeof data58 == 'number' &&
                 !(data58 % 1) &&
@@ -2831,15 +2822,14 @@ function validate20(
                 isFinite(data58)
               )) {
                 const err129 = {
-                  instancePath: instancePath + '/usage/llm/cache_write_tokens',
-                  schemaPath:
-                    '#/properties/usage/properties/llm/properties/cache_write_tokens/type',
+                  instancePath: instancePath + '/usage/llm/cache_read_tokens',
+                  schemaPath: '#/properties/usage/properties/llm/properties/cache_read_tokens/type',
                   keyword: 'type',
                   params: { type: 'integer' },
                   schema:
-                    schema31.properties.usage.properties.llm.properties.cache_write_tokens.type,
+                    schema31.properties.usage.properties.llm.properties.cache_read_tokens.type,
                   parentSchema:
-                    schema31.properties.usage.properties.llm.properties.cache_write_tokens,
+                    schema31.properties.usage.properties.llm.properties.cache_read_tokens,
                   data: data58,
                 };
                 if (vErrors === null) {
@@ -2852,14 +2842,14 @@ function validate20(
               if (typeof data58 == 'number' && isFinite(data58)) {
                 if (data58 < 0 || isNaN(data58)) {
                   const err130 = {
-                    instancePath: instancePath + '/usage/llm/cache_write_tokens',
+                    instancePath: instancePath + '/usage/llm/cache_read_tokens',
                     schemaPath:
-                      '#/properties/usage/properties/llm/properties/cache_write_tokens/minimum',
+                      '#/properties/usage/properties/llm/properties/cache_read_tokens/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.usage.properties.llm.properties.cache_write_tokens,
+                      schema31.properties.usage.properties.llm.properties.cache_read_tokens,
                     data: data58,
                   };
                   if (vErrors === null) {
@@ -2871,8 +2861,8 @@ function validate20(
                 }
               }
             }
-            if (data54.reasoning_tokens !== undefined) {
-              let data59 = data54.reasoning_tokens;
+            if (data55.cache_write_tokens !== undefined) {
+              let data59 = data55.cache_write_tokens;
               if (!(
                 typeof data59 == 'number' &&
                 !(data59 % 1) &&
@@ -2880,13 +2870,15 @@ function validate20(
                 isFinite(data59)
               )) {
                 const err131 = {
-                  instancePath: instancePath + '/usage/llm/reasoning_tokens',
-                  schemaPath: '#/properties/usage/properties/llm/properties/reasoning_tokens/type',
+                  instancePath: instancePath + '/usage/llm/cache_write_tokens',
+                  schemaPath:
+                    '#/properties/usage/properties/llm/properties/cache_write_tokens/type',
                   keyword: 'type',
                   params: { type: 'integer' },
-                  schema: schema31.properties.usage.properties.llm.properties.reasoning_tokens.type,
+                  schema:
+                    schema31.properties.usage.properties.llm.properties.cache_write_tokens.type,
                   parentSchema:
-                    schema31.properties.usage.properties.llm.properties.reasoning_tokens,
+                    schema31.properties.usage.properties.llm.properties.cache_write_tokens,
                   data: data59,
                 };
                 if (vErrors === null) {
@@ -2899,14 +2891,14 @@ function validate20(
               if (typeof data59 == 'number' && isFinite(data59)) {
                 if (data59 < 0 || isNaN(data59)) {
                   const err132 = {
-                    instancePath: instancePath + '/usage/llm/reasoning_tokens',
+                    instancePath: instancePath + '/usage/llm/cache_write_tokens',
                     schemaPath:
-                      '#/properties/usage/properties/llm/properties/reasoning_tokens/minimum',
+                      '#/properties/usage/properties/llm/properties/cache_write_tokens/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.usage.properties.llm.properties.reasoning_tokens,
+                      schema31.properties.usage.properties.llm.properties.cache_write_tokens,
                     data: data59,
                   };
                   if (vErrors === null) {
@@ -2918,8 +2910,8 @@ function validate20(
                 }
               }
             }
-            if (data54.requests !== undefined) {
-              let data60 = data54.requests;
+            if (data55.reasoning_tokens !== undefined) {
+              let data60 = data55.reasoning_tokens;
               if (!(
                 typeof data60 == 'number' &&
                 !(data60 % 1) &&
@@ -2927,12 +2919,13 @@ function validate20(
                 isFinite(data60)
               )) {
                 const err133 = {
-                  instancePath: instancePath + '/usage/llm/requests',
-                  schemaPath: '#/properties/usage/properties/llm/properties/requests/type',
+                  instancePath: instancePath + '/usage/llm/reasoning_tokens',
+                  schemaPath: '#/properties/usage/properties/llm/properties/reasoning_tokens/type',
                   keyword: 'type',
                   params: { type: 'integer' },
-                  schema: schema31.properties.usage.properties.llm.properties.requests.type,
-                  parentSchema: schema31.properties.usage.properties.llm.properties.requests,
+                  schema: schema31.properties.usage.properties.llm.properties.reasoning_tokens.type,
+                  parentSchema:
+                    schema31.properties.usage.properties.llm.properties.reasoning_tokens,
                   data: data60,
                 };
                 if (vErrors === null) {
@@ -2945,12 +2938,14 @@ function validate20(
               if (typeof data60 == 'number' && isFinite(data60)) {
                 if (data60 < 0 || isNaN(data60)) {
                   const err134 = {
-                    instancePath: instancePath + '/usage/llm/requests',
-                    schemaPath: '#/properties/usage/properties/llm/properties/requests/minimum',
+                    instancePath: instancePath + '/usage/llm/reasoning_tokens',
+                    schemaPath:
+                      '#/properties/usage/properties/llm/properties/reasoning_tokens/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema: schema31.properties.usage.properties.llm.properties.requests,
+                    parentSchema:
+                      schema31.properties.usage.properties.llm.properties.reasoning_tokens,
                     data: data60,
                   };
                   if (vErrors === null) {
@@ -2962,8 +2957,8 @@ function validate20(
                 }
               }
             }
-            if (data54.images_processed !== undefined) {
-              let data61 = data54.images_processed;
+            if (data55.requests !== undefined) {
+              let data61 = data55.requests;
               if (!(
                 typeof data61 == 'number' &&
                 !(data61 % 1) &&
@@ -2971,13 +2966,12 @@ function validate20(
                 isFinite(data61)
               )) {
                 const err135 = {
-                  instancePath: instancePath + '/usage/llm/images_processed',
-                  schemaPath: '#/properties/usage/properties/llm/properties/images_processed/type',
+                  instancePath: instancePath + '/usage/llm/requests',
+                  schemaPath: '#/properties/usage/properties/llm/properties/requests/type',
                   keyword: 'type',
                   params: { type: 'integer' },
-                  schema: schema31.properties.usage.properties.llm.properties.images_processed.type,
-                  parentSchema:
-                    schema31.properties.usage.properties.llm.properties.images_processed,
+                  schema: schema31.properties.usage.properties.llm.properties.requests.type,
+                  parentSchema: schema31.properties.usage.properties.llm.properties.requests,
                   data: data61,
                 };
                 if (vErrors === null) {
@@ -2990,14 +2984,12 @@ function validate20(
               if (typeof data61 == 'number' && isFinite(data61)) {
                 if (data61 < 0 || isNaN(data61)) {
                   const err136 = {
-                    instancePath: instancePath + '/usage/llm/images_processed',
-                    schemaPath:
-                      '#/properties/usage/properties/llm/properties/images_processed/minimum',
+                    instancePath: instancePath + '/usage/llm/requests',
+                    schemaPath: '#/properties/usage/properties/llm/properties/requests/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema:
-                      schema31.properties.usage.properties.llm.properties.images_processed,
+                    parentSchema: schema31.properties.usage.properties.llm.properties.requests,
                     data: data61,
                   };
                   if (vErrors === null) {
@@ -3009,11 +3001,58 @@ function validate20(
                 }
               }
             }
-            if (data54.audio_input_seconds !== undefined) {
-              let data62 = data54.audio_input_seconds;
+            if (data55.images_processed !== undefined) {
+              let data62 = data55.images_processed;
+              if (!(
+                typeof data62 == 'number' &&
+                !(data62 % 1) &&
+                !isNaN(data62) &&
+                isFinite(data62)
+              )) {
+                const err137 = {
+                  instancePath: instancePath + '/usage/llm/images_processed',
+                  schemaPath: '#/properties/usage/properties/llm/properties/images_processed/type',
+                  keyword: 'type',
+                  params: { type: 'integer' },
+                  schema: schema31.properties.usage.properties.llm.properties.images_processed.type,
+                  parentSchema:
+                    schema31.properties.usage.properties.llm.properties.images_processed,
+                  data: data62,
+                };
+                if (vErrors === null) {
+                  vErrors = [err137];
+                } else {
+                  vErrors.push(err137);
+                }
+                errors++;
+              }
               if (typeof data62 == 'number' && isFinite(data62)) {
                 if (data62 < 0 || isNaN(data62)) {
-                  const err137 = {
+                  const err138 = {
+                    instancePath: instancePath + '/usage/llm/images_processed',
+                    schemaPath:
+                      '#/properties/usage/properties/llm/properties/images_processed/minimum',
+                    keyword: 'minimum',
+                    params: { comparison: '>=', limit: 0 },
+                    schema: 0,
+                    parentSchema:
+                      schema31.properties.usage.properties.llm.properties.images_processed,
+                    data: data62,
+                  };
+                  if (vErrors === null) {
+                    vErrors = [err138];
+                  } else {
+                    vErrors.push(err138);
+                  }
+                  errors++;
+                }
+              }
+            }
+            if (data55.audio_input_seconds !== undefined) {
+              let data63 = data55.audio_input_seconds;
+              if (typeof data63 == 'number' && isFinite(data63)) {
+                if (data63 < 0 || isNaN(data63)) {
+                  const err139 = {
                     instancePath: instancePath + '/usage/llm/audio_input_seconds',
                     schemaPath:
                       '#/properties/usage/properties/llm/properties/audio_input_seconds/minimum',
@@ -3022,49 +3061,6 @@ function validate20(
                     schema: 0,
                     parentSchema:
                       schema31.properties.usage.properties.llm.properties.audio_input_seconds,
-                    data: data62,
-                  };
-                  if (vErrors === null) {
-                    vErrors = [err137];
-                  } else {
-                    vErrors.push(err137);
-                  }
-                  errors++;
-                }
-              } else {
-                const err138 = {
-                  instancePath: instancePath + '/usage/llm/audio_input_seconds',
-                  schemaPath:
-                    '#/properties/usage/properties/llm/properties/audio_input_seconds/type',
-                  keyword: 'type',
-                  params: { type: 'number' },
-                  schema:
-                    schema31.properties.usage.properties.llm.properties.audio_input_seconds.type,
-                  parentSchema:
-                    schema31.properties.usage.properties.llm.properties.audio_input_seconds,
-                  data: data62,
-                };
-                if (vErrors === null) {
-                  vErrors = [err138];
-                } else {
-                  vErrors.push(err138);
-                }
-                errors++;
-              }
-            }
-            if (data54.audio_output_seconds !== undefined) {
-              let data63 = data54.audio_output_seconds;
-              if (typeof data63 == 'number' && isFinite(data63)) {
-                if (data63 < 0 || isNaN(data63)) {
-                  const err139 = {
-                    instancePath: instancePath + '/usage/llm/audio_output_seconds',
-                    schemaPath:
-                      '#/properties/usage/properties/llm/properties/audio_output_seconds/minimum',
-                    keyword: 'minimum',
-                    params: { comparison: '>=', limit: 0 },
-                    schema: 0,
-                    parentSchema:
-                      schema31.properties.usage.properties.llm.properties.audio_output_seconds,
                     data: data63,
                   };
                   if (vErrors === null) {
@@ -3076,15 +3072,15 @@ function validate20(
                 }
               } else {
                 const err140 = {
-                  instancePath: instancePath + '/usage/llm/audio_output_seconds',
+                  instancePath: instancePath + '/usage/llm/audio_input_seconds',
                   schemaPath:
-                    '#/properties/usage/properties/llm/properties/audio_output_seconds/type',
+                    '#/properties/usage/properties/llm/properties/audio_input_seconds/type',
                   keyword: 'type',
                   params: { type: 'number' },
                   schema:
-                    schema31.properties.usage.properties.llm.properties.audio_output_seconds.type,
+                    schema31.properties.usage.properties.llm.properties.audio_input_seconds.type,
                   parentSchema:
-                    schema31.properties.usage.properties.llm.properties.audio_output_seconds,
+                    schema31.properties.usage.properties.llm.properties.audio_input_seconds,
                   data: data63,
                 };
                 if (vErrors === null) {
@@ -3095,11 +3091,54 @@ function validate20(
                 errors++;
               }
             }
-            for (const key10 in data54) {
-              if (pattern9.test(key10)) {
-                let data64 = data54[key10];
-                if (!(typeof data64 == 'number' && isFinite(data64))) {
+            if (data55.audio_output_seconds !== undefined) {
+              let data64 = data55.audio_output_seconds;
+              if (typeof data64 == 'number' && isFinite(data64)) {
+                if (data64 < 0 || isNaN(data64)) {
                   const err141 = {
+                    instancePath: instancePath + '/usage/llm/audio_output_seconds',
+                    schemaPath:
+                      '#/properties/usage/properties/llm/properties/audio_output_seconds/minimum',
+                    keyword: 'minimum',
+                    params: { comparison: '>=', limit: 0 },
+                    schema: 0,
+                    parentSchema:
+                      schema31.properties.usage.properties.llm.properties.audio_output_seconds,
+                    data: data64,
+                  };
+                  if (vErrors === null) {
+                    vErrors = [err141];
+                  } else {
+                    vErrors.push(err141);
+                  }
+                  errors++;
+                }
+              } else {
+                const err142 = {
+                  instancePath: instancePath + '/usage/llm/audio_output_seconds',
+                  schemaPath:
+                    '#/properties/usage/properties/llm/properties/audio_output_seconds/type',
+                  keyword: 'type',
+                  params: { type: 'number' },
+                  schema:
+                    schema31.properties.usage.properties.llm.properties.audio_output_seconds.type,
+                  parentSchema:
+                    schema31.properties.usage.properties.llm.properties.audio_output_seconds,
+                  data: data64,
+                };
+                if (vErrors === null) {
+                  vErrors = [err142];
+                } else {
+                  vErrors.push(err142);
+                }
+                errors++;
+              }
+            }
+            for (const key10 in data55) {
+              if (pattern9.test(key10)) {
+                let data65 = data55[key10];
+                if (!(typeof data65 == 'number' && isFinite(data65))) {
+                  const err143 = {
                     instancePath:
                       instancePath + '/usage/llm/' + key10.replace(/~/g, '~0').replace(/\//g, '~1'),
                     schemaPath:
@@ -3115,18 +3154,18 @@ function validate20(
                         .type,
                     parentSchema:
                       schema31.properties.usage.properties.llm.patternProperties['^x_[a-z0-9_]+$'],
-                    data: data64,
+                    data: data65,
                   };
                   if (vErrors === null) {
-                    vErrors = [err141];
+                    vErrors = [err143];
                   } else {
-                    vErrors.push(err141);
+                    vErrors.push(err143);
                   }
                   errors++;
                 }
-                if (typeof data64 == 'number' && isFinite(data64)) {
-                  if (data64 < 0 || isNaN(data64)) {
-                    const err142 = {
+                if (typeof data65 == 'number' && isFinite(data65)) {
+                  if (data65 < 0 || isNaN(data65)) {
+                    const err144 = {
                       instancePath:
                         instancePath +
                         '/usage/llm/' +
@@ -3140,12 +3179,12 @@ function validate20(
                         schema31.properties.usage.properties.llm.patternProperties[
                           '^x_[a-z0-9_]+$'
                         ],
-                      data: data64,
+                      data: data65,
                     };
                     if (vErrors === null) {
-                      vErrors = [err142];
+                      vErrors = [err144];
                     } else {
-                      vErrors.push(err142);
+                      vErrors.push(err144);
                     }
                     errors++;
                   }
@@ -3153,95 +3192,57 @@ function validate20(
               }
             }
           } else {
-            const err143 = {
+            const err145 = {
               instancePath: instancePath + '/usage/llm',
               schemaPath: '#/properties/usage/properties/llm/type',
               keyword: 'type',
               params: { type: 'object' },
               schema: schema31.properties.usage.properties.llm.type,
               parentSchema: schema31.properties.usage.properties.llm,
-              data: data54,
+              data: data55,
             };
             if (vErrors === null) {
-              vErrors = [err143];
+              vErrors = [err145];
             } else {
-              vErrors.push(err143);
+              vErrors.push(err145);
             }
             errors++;
           }
         }
-        if (data53.tool !== undefined) {
-          let data65 = data53.tool;
-          if (data65 && typeof data65 == 'object' && !Array.isArray(data65)) {
-            if (Object.keys(data65).length < 1) {
-              const err144 = {
+        if (data54.tool !== undefined) {
+          let data66 = data54.tool;
+          if (data66 && typeof data66 == 'object' && !Array.isArray(data66)) {
+            if (Object.keys(data66).length < 1) {
+              const err146 = {
                 instancePath: instancePath + '/usage/tool',
                 schemaPath: '#/properties/usage/properties/tool/minProperties',
                 keyword: 'minProperties',
                 params: { limit: 1 },
                 schema: 1,
                 parentSchema: schema31.properties.usage.properties.tool,
-                data: data65,
+                data: data66,
               };
               if (vErrors === null) {
-                vErrors = [err144];
+                vErrors = [err146];
               } else {
-                vErrors.push(err144);
+                vErrors.push(err146);
               }
               errors++;
             }
-            for (const key11 in data65) {
+            for (const key11 in data66) {
               if (!(
                 key11 === 'type' ||
                 key11 === 'call_count' ||
                 key11 === 'sandbox_time' ||
                 pattern9.test(key11)
               )) {
-                const err145 = {
+                const err147 = {
                   instancePath: instancePath + '/usage/tool',
                   schemaPath: '#/properties/usage/properties/tool/additionalProperties',
                   keyword: 'additionalProperties',
                   params: { additionalProperty: key11 },
                   schema: false,
                   parentSchema: schema31.properties.usage.properties.tool,
-                  data: data65,
-                };
-                if (vErrors === null) {
-                  vErrors = [err145];
-                } else {
-                  vErrors.push(err145);
-                }
-                errors++;
-              }
-            }
-            if (data65.type !== undefined) {
-              let data66 = data65.type;
-              if (typeof data66 === 'string') {
-                if (func2(data66) < 1) {
-                  const err146 = {
-                    instancePath: instancePath + '/usage/tool/type',
-                    schemaPath: '#/properties/usage/properties/tool/properties/type/minLength',
-                    keyword: 'minLength',
-                    params: { limit: 1 },
-                    schema: 1,
-                    parentSchema: schema31.properties.usage.properties.tool.properties.type,
-                    data: data66,
-                  };
-                  if (vErrors === null) {
-                    vErrors = [err146];
-                  } else {
-                    vErrors.push(err146);
-                  }
-                  errors++;
-                }
-              } else {
-                const err147 = {
-                  instancePath: instancePath + '/usage/tool/type',
-                  schemaPath: '#/properties/usage/properties/tool/properties/type/type',
-                  keyword: 'type',
-                  params: { type: 'string' },
-                  schema: schema31.properties.usage.properties.tool.properties.type.type,
-                  parentSchema: schema31.properties.usage.properties.tool.properties.type,
                   data: data66,
                 };
                 if (vErrors === null) {
@@ -3252,55 +3253,93 @@ function validate20(
                 errors++;
               }
             }
-            if (data65.call_count !== undefined) {
-              let data67 = data65.call_count;
+            if (data66.type !== undefined) {
+              let data67 = data66.type;
+              if (typeof data67 === 'string') {
+                if (func2(data67) < 1) {
+                  const err148 = {
+                    instancePath: instancePath + '/usage/tool/type',
+                    schemaPath: '#/properties/usage/properties/tool/properties/type/minLength',
+                    keyword: 'minLength',
+                    params: { limit: 1 },
+                    schema: 1,
+                    parentSchema: schema31.properties.usage.properties.tool.properties.type,
+                    data: data67,
+                  };
+                  if (vErrors === null) {
+                    vErrors = [err148];
+                  } else {
+                    vErrors.push(err148);
+                  }
+                  errors++;
+                }
+              } else {
+                const err149 = {
+                  instancePath: instancePath + '/usage/tool/type',
+                  schemaPath: '#/properties/usage/properties/tool/properties/type/type',
+                  keyword: 'type',
+                  params: { type: 'string' },
+                  schema: schema31.properties.usage.properties.tool.properties.type.type,
+                  parentSchema: schema31.properties.usage.properties.tool.properties.type,
+                  data: data67,
+                };
+                if (vErrors === null) {
+                  vErrors = [err149];
+                } else {
+                  vErrors.push(err149);
+                }
+                errors++;
+              }
+            }
+            if (data66.call_count !== undefined) {
+              let data68 = data66.call_count;
               if (!(
-                typeof data67 == 'number' &&
-                !(data67 % 1) &&
-                !isNaN(data67) &&
-                isFinite(data67)
+                typeof data68 == 'number' &&
+                !(data68 % 1) &&
+                !isNaN(data68) &&
+                isFinite(data68)
               )) {
-                const err148 = {
+                const err150 = {
                   instancePath: instancePath + '/usage/tool/call_count',
                   schemaPath: '#/properties/usage/properties/tool/properties/call_count/type',
                   keyword: 'type',
                   params: { type: 'integer' },
                   schema: schema31.properties.usage.properties.tool.properties.call_count.type,
                   parentSchema: schema31.properties.usage.properties.tool.properties.call_count,
-                  data: data67,
+                  data: data68,
                 };
                 if (vErrors === null) {
-                  vErrors = [err148];
+                  vErrors = [err150];
                 } else {
-                  vErrors.push(err148);
+                  vErrors.push(err150);
                 }
                 errors++;
               }
-              if (typeof data67 == 'number' && isFinite(data67)) {
-                if (data67 < 0 || isNaN(data67)) {
-                  const err149 = {
+              if (typeof data68 == 'number' && isFinite(data68)) {
+                if (data68 < 0 || isNaN(data68)) {
+                  const err151 = {
                     instancePath: instancePath + '/usage/tool/call_count',
                     schemaPath: '#/properties/usage/properties/tool/properties/call_count/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema: schema31.properties.usage.properties.tool.properties.call_count,
-                    data: data67,
+                    data: data68,
                   };
                   if (vErrors === null) {
-                    vErrors = [err149];
+                    vErrors = [err151];
                   } else {
-                    vErrors.push(err149);
+                    vErrors.push(err151);
                   }
                   errors++;
                 }
               }
             }
-            if (data65.sandbox_time !== undefined) {
-              let data68 = data65.sandbox_time;
-              if (typeof data68 == 'number' && isFinite(data68)) {
-                if (data68 < 0 || isNaN(data68)) {
-                  const err150 = {
+            if (data66.sandbox_time !== undefined) {
+              let data69 = data66.sandbox_time;
+              if (typeof data69 == 'number' && isFinite(data69)) {
+                if (data69 < 0 || isNaN(data69)) {
+                  const err152 = {
                     instancePath: instancePath + '/usage/tool/sandbox_time',
                     schemaPath:
                       '#/properties/usage/properties/tool/properties/sandbox_time/minimum',
@@ -3308,38 +3347,38 @@ function validate20(
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema: schema31.properties.usage.properties.tool.properties.sandbox_time,
-                    data: data68,
+                    data: data69,
                   };
                   if (vErrors === null) {
-                    vErrors = [err150];
+                    vErrors = [err152];
                   } else {
-                    vErrors.push(err150);
+                    vErrors.push(err152);
                   }
                   errors++;
                 }
               } else {
-                const err151 = {
+                const err153 = {
                   instancePath: instancePath + '/usage/tool/sandbox_time',
                   schemaPath: '#/properties/usage/properties/tool/properties/sandbox_time/type',
                   keyword: 'type',
                   params: { type: 'number' },
                   schema: schema31.properties.usage.properties.tool.properties.sandbox_time.type,
                   parentSchema: schema31.properties.usage.properties.tool.properties.sandbox_time,
-                  data: data68,
+                  data: data69,
                 };
                 if (vErrors === null) {
-                  vErrors = [err151];
+                  vErrors = [err153];
                 } else {
-                  vErrors.push(err151);
+                  vErrors.push(err153);
                 }
                 errors++;
               }
             }
-            for (const key12 in data65) {
+            for (const key12 in data66) {
               if (pattern9.test(key12)) {
-                let data69 = data65[key12];
-                if (!(typeof data69 == 'number' && isFinite(data69))) {
-                  const err152 = {
+                let data70 = data66[key12];
+                if (!(typeof data70 == 'number' && isFinite(data70))) {
+                  const err154 = {
                     instancePath:
                       instancePath +
                       '/usage/tool/' +
@@ -3357,18 +3396,18 @@ function validate20(
                         .type,
                     parentSchema:
                       schema31.properties.usage.properties.tool.patternProperties['^x_[a-z0-9_]+$'],
-                    data: data69,
+                    data: data70,
                   };
                   if (vErrors === null) {
-                    vErrors = [err152];
+                    vErrors = [err154];
                   } else {
-                    vErrors.push(err152);
+                    vErrors.push(err154);
                   }
                   errors++;
                 }
-                if (typeof data69 == 'number' && isFinite(data69)) {
-                  if (data69 < 0 || isNaN(data69)) {
-                    const err153 = {
+                if (typeof data70 == 'number' && isFinite(data70)) {
+                  if (data70 < 0 || isNaN(data70)) {
+                    const err155 = {
                       instancePath:
                         instancePath +
                         '/usage/tool/' +
@@ -3382,12 +3421,12 @@ function validate20(
                         schema31.properties.usage.properties.tool.patternProperties[
                           '^x_[a-z0-9_]+$'
                         ],
-                      data: data69,
+                      data: data70,
                     };
                     if (vErrors === null) {
-                      vErrors = [err153];
+                      vErrors = [err155];
                     } else {
-                      vErrors.push(err153);
+                      vErrors.push(err155);
                     }
                     errors++;
                   }
@@ -3395,79 +3434,79 @@ function validate20(
               }
             }
           } else {
-            const err154 = {
+            const err156 = {
               instancePath: instancePath + '/usage/tool',
               schemaPath: '#/properties/usage/properties/tool/type',
               keyword: 'type',
               params: { type: 'object' },
               schema: schema31.properties.usage.properties.tool.type,
               parentSchema: schema31.properties.usage.properties.tool,
-              data: data65,
+              data: data66,
             };
             if (vErrors === null) {
-              vErrors = [err154];
+              vErrors = [err156];
             } else {
-              vErrors.push(err154);
+              vErrors.push(err156);
             }
             errors++;
           }
         }
       } else {
-        const err155 = {
+        const err157 = {
           instancePath: instancePath + '/usage',
           schemaPath: '#/properties/usage/type',
           keyword: 'type',
           params: { type: 'object' },
           schema: schema31.properties.usage.type,
           parentSchema: schema31.properties.usage,
-          data: data53,
+          data: data54,
         };
         if (vErrors === null) {
-          vErrors = [err155];
+          vErrors = [err157];
         } else {
-          vErrors.push(err155);
+          vErrors.push(err157);
         }
         errors++;
       }
     }
     if (data.cost !== undefined) {
-      let data70 = data.cost;
-      if (data70 && typeof data70 == 'object' && !Array.isArray(data70)) {
-        if (data70.total_cost === undefined) {
-          const err156 = {
+      let data71 = data.cost;
+      if (data71 && typeof data71 == 'object' && !Array.isArray(data71)) {
+        if (data71.total_cost === undefined) {
+          const err158 = {
             instancePath: instancePath + '/cost',
             schemaPath: '#/properties/cost/required',
             keyword: 'required',
             params: { missingProperty: 'total_cost' },
             schema: schema31.properties.cost.required,
             parentSchema: schema31.properties.cost,
-            data: data70,
+            data: data71,
           };
           if (vErrors === null) {
-            vErrors = [err156];
+            vErrors = [err158];
           } else {
-            vErrors.push(err156);
+            vErrors.push(err158);
           }
           errors++;
         }
-        if (data70.currency === undefined) {
-          const err157 = {
+        if (data71.currency === undefined) {
+          const err159 = {
             instancePath: instancePath + '/cost',
             schemaPath: '#/properties/cost/required',
             keyword: 'required',
             params: { missingProperty: 'currency' },
             schema: schema31.properties.cost.required,
             parentSchema: schema31.properties.cost,
-            data: data70,
+            data: data71,
           };
           if (vErrors === null) {
-            vErrors = [err157];
+            vErrors = [err159];
           } else {
-            vErrors.push(err157);
+            vErrors.push(err159);
           }
           errors++;
         }
-        for (const key13 in data70) {
+        for (const key13 in data71) {
           if (!(
             key13 === 'total_cost' ||
             key13 === 'currency' ||
@@ -3477,51 +3516,13 @@ function validate20(
             key13 === 'discount_amount' ||
             key13 === 'discount_percent'
           )) {
-            const err158 = {
+            const err160 = {
               instancePath: instancePath + '/cost',
               schemaPath: '#/properties/cost/additionalProperties',
               keyword: 'additionalProperties',
               params: { additionalProperty: key13 },
               schema: false,
               parentSchema: schema31.properties.cost,
-              data: data70,
-            };
-            if (vErrors === null) {
-              vErrors = [err158];
-            } else {
-              vErrors.push(err158);
-            }
-            errors++;
-          }
-        }
-        if (data70.total_cost !== undefined) {
-          let data71 = data70.total_cost;
-          if (typeof data71 == 'number' && isFinite(data71)) {
-            if (data71 < 0 || isNaN(data71)) {
-              const err159 = {
-                instancePath: instancePath + '/cost/total_cost',
-                schemaPath: '#/properties/cost/properties/total_cost/minimum',
-                keyword: 'minimum',
-                params: { comparison: '>=', limit: 0 },
-                schema: 0,
-                parentSchema: schema31.properties.cost.properties.total_cost,
-                data: data71,
-              };
-              if (vErrors === null) {
-                vErrors = [err159];
-              } else {
-                vErrors.push(err159);
-              }
-              errors++;
-            }
-          } else {
-            const err160 = {
-              instancePath: instancePath + '/cost/total_cost',
-              schemaPath: '#/properties/cost/properties/total_cost/type',
-              keyword: 'type',
-              params: { type: 'number' },
-              schema: schema31.properties.cost.properties.total_cost.type,
-              parentSchema: schema31.properties.cost.properties.total_cost,
               data: data71,
             };
             if (vErrors === null) {
@@ -3532,17 +3533,17 @@ function validate20(
             errors++;
           }
         }
-        if (data70.currency !== undefined) {
-          let data72 = data70.currency;
-          if (typeof data72 === 'string') {
-            if (!pattern13.test(data72)) {
+        if (data71.total_cost !== undefined) {
+          let data72 = data71.total_cost;
+          if (typeof data72 == 'number' && isFinite(data72)) {
+            if (data72 < 0 || isNaN(data72)) {
               const err161 = {
-                instancePath: instancePath + '/cost/currency',
-                schemaPath: '#/properties/cost/properties/currency/pattern',
-                keyword: 'pattern',
-                params: { pattern: '^[A-Z]{3}$' },
-                schema: '^[A-Z]{3}$',
-                parentSchema: schema31.properties.cost.properties.currency,
+                instancePath: instancePath + '/cost/total_cost',
+                schemaPath: '#/properties/cost/properties/total_cost/minimum',
+                keyword: 'minimum',
+                params: { comparison: '>=', limit: 0 },
+                schema: 0,
+                parentSchema: schema31.properties.cost.properties.total_cost,
                 data: data72,
               };
               if (vErrors === null) {
@@ -3554,12 +3555,12 @@ function validate20(
             }
           } else {
             const err162 = {
-              instancePath: instancePath + '/cost/currency',
-              schemaPath: '#/properties/cost/properties/currency/type',
+              instancePath: instancePath + '/cost/total_cost',
+              schemaPath: '#/properties/cost/properties/total_cost/type',
               keyword: 'type',
-              params: { type: 'string' },
-              schema: schema31.properties.cost.properties.currency.type,
-              parentSchema: schema31.properties.cost.properties.currency,
+              params: { type: 'number' },
+              schema: schema31.properties.cost.properties.total_cost.type,
+              parentSchema: schema31.properties.cost.properties.total_cost,
               data: data72,
             };
             if (vErrors === null) {
@@ -3570,17 +3571,17 @@ function validate20(
             errors++;
           }
         }
-        if (data70.llm !== undefined) {
-          let data73 = data70.llm;
-          if (data73 && typeof data73 == 'object' && !Array.isArray(data73)) {
-            if (data73.total_token_cost === undefined) {
+        if (data71.currency !== undefined) {
+          let data73 = data71.currency;
+          if (typeof data73 === 'string') {
+            if (!pattern13.test(data73)) {
               const err163 = {
-                instancePath: instancePath + '/cost/llm',
-                schemaPath: '#/properties/cost/properties/llm/required',
-                keyword: 'required',
-                params: { missingProperty: 'total_token_cost' },
-                schema: schema31.properties.cost.properties.llm.required,
-                parentSchema: schema31.properties.cost.properties.llm,
+                instancePath: instancePath + '/cost/currency',
+                schemaPath: '#/properties/cost/properties/currency/pattern',
+                keyword: 'pattern',
+                params: { pattern: '^[A-Z]{3}$' },
+                schema: '^[A-Z]{3}$',
+                parentSchema: schema31.properties.cost.properties.currency,
                 data: data73,
               };
               if (vErrors === null) {
@@ -3590,7 +3591,45 @@ function validate20(
               }
               errors++;
             }
-            for (const key14 in data73) {
+          } else {
+            const err164 = {
+              instancePath: instancePath + '/cost/currency',
+              schemaPath: '#/properties/cost/properties/currency/type',
+              keyword: 'type',
+              params: { type: 'string' },
+              schema: schema31.properties.cost.properties.currency.type,
+              parentSchema: schema31.properties.cost.properties.currency,
+              data: data73,
+            };
+            if (vErrors === null) {
+              vErrors = [err164];
+            } else {
+              vErrors.push(err164);
+            }
+            errors++;
+          }
+        }
+        if (data71.llm !== undefined) {
+          let data74 = data71.llm;
+          if (data74 && typeof data74 == 'object' && !Array.isArray(data74)) {
+            if (data74.total_token_cost === undefined) {
+              const err165 = {
+                instancePath: instancePath + '/cost/llm',
+                schemaPath: '#/properties/cost/properties/llm/required',
+                keyword: 'required',
+                params: { missingProperty: 'total_token_cost' },
+                schema: schema31.properties.cost.properties.llm.required,
+                parentSchema: schema31.properties.cost.properties.llm,
+                data: data74,
+              };
+              if (vErrors === null) {
+                vErrors = [err165];
+              } else {
+                vErrors.push(err165);
+              }
+              errors++;
+            }
+            for (const key14 in data74) {
               if (!(
                 key14 === 'total_token_cost' ||
                 key14 === 'input_token_cost' ||
@@ -3599,53 +3638,13 @@ function validate20(
                 key14 === 'cache_write_cost' ||
                 key14 === 'reasoning_cost'
               )) {
-                const err164 = {
+                const err166 = {
                   instancePath: instancePath + '/cost/llm',
                   schemaPath: '#/properties/cost/properties/llm/additionalProperties',
                   keyword: 'additionalProperties',
                   params: { additionalProperty: key14 },
                   schema: false,
                   parentSchema: schema31.properties.cost.properties.llm,
-                  data: data73,
-                };
-                if (vErrors === null) {
-                  vErrors = [err164];
-                } else {
-                  vErrors.push(err164);
-                }
-                errors++;
-              }
-            }
-            if (data73.total_token_cost !== undefined) {
-              let data74 = data73.total_token_cost;
-              if (typeof data74 == 'number' && isFinite(data74)) {
-                if (data74 < 0 || isNaN(data74)) {
-                  const err165 = {
-                    instancePath: instancePath + '/cost/llm/total_token_cost',
-                    schemaPath:
-                      '#/properties/cost/properties/llm/properties/total_token_cost/minimum',
-                    keyword: 'minimum',
-                    params: { comparison: '>=', limit: 0 },
-                    schema: 0,
-                    parentSchema:
-                      schema31.properties.cost.properties.llm.properties.total_token_cost,
-                    data: data74,
-                  };
-                  if (vErrors === null) {
-                    vErrors = [err165];
-                  } else {
-                    vErrors.push(err165);
-                  }
-                  errors++;
-                }
-              } else {
-                const err166 = {
-                  instancePath: instancePath + '/cost/llm/total_token_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/total_token_cost/type',
-                  keyword: 'type',
-                  params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.total_token_cost.type,
-                  parentSchema: schema31.properties.cost.properties.llm.properties.total_token_cost,
                   data: data74,
                 };
                 if (vErrors === null) {
@@ -3656,19 +3655,19 @@ function validate20(
                 errors++;
               }
             }
-            if (data73.input_token_cost !== undefined) {
-              let data75 = data73.input_token_cost;
+            if (data74.total_token_cost !== undefined) {
+              let data75 = data74.total_token_cost;
               if (typeof data75 == 'number' && isFinite(data75)) {
                 if (data75 < 0 || isNaN(data75)) {
                   const err167 = {
-                    instancePath: instancePath + '/cost/llm/input_token_cost',
+                    instancePath: instancePath + '/cost/llm/total_token_cost',
                     schemaPath:
-                      '#/properties/cost/properties/llm/properties/input_token_cost/minimum',
+                      '#/properties/cost/properties/llm/properties/total_token_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.cost.properties.llm.properties.input_token_cost,
+                      schema31.properties.cost.properties.llm.properties.total_token_cost,
                     data: data75,
                   };
                   if (vErrors === null) {
@@ -3680,12 +3679,12 @@ function validate20(
                 }
               } else {
                 const err168 = {
-                  instancePath: instancePath + '/cost/llm/input_token_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/input_token_cost/type',
+                  instancePath: instancePath + '/cost/llm/total_token_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/total_token_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.input_token_cost.type,
-                  parentSchema: schema31.properties.cost.properties.llm.properties.input_token_cost,
+                  schema: schema31.properties.cost.properties.llm.properties.total_token_cost.type,
+                  parentSchema: schema31.properties.cost.properties.llm.properties.total_token_cost,
                   data: data75,
                 };
                 if (vErrors === null) {
@@ -3696,19 +3695,19 @@ function validate20(
                 errors++;
               }
             }
-            if (data73.output_token_cost !== undefined) {
-              let data76 = data73.output_token_cost;
+            if (data74.input_token_cost !== undefined) {
+              let data76 = data74.input_token_cost;
               if (typeof data76 == 'number' && isFinite(data76)) {
                 if (data76 < 0 || isNaN(data76)) {
                   const err169 = {
-                    instancePath: instancePath + '/cost/llm/output_token_cost',
+                    instancePath: instancePath + '/cost/llm/input_token_cost',
                     schemaPath:
-                      '#/properties/cost/properties/llm/properties/output_token_cost/minimum',
+                      '#/properties/cost/properties/llm/properties/input_token_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.cost.properties.llm.properties.output_token_cost,
+                      schema31.properties.cost.properties.llm.properties.input_token_cost,
                     data: data76,
                   };
                   if (vErrors === null) {
@@ -3720,13 +3719,12 @@ function validate20(
                 }
               } else {
                 const err170 = {
-                  instancePath: instancePath + '/cost/llm/output_token_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/output_token_cost/type',
+                  instancePath: instancePath + '/cost/llm/input_token_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/input_token_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.output_token_cost.type,
-                  parentSchema:
-                    schema31.properties.cost.properties.llm.properties.output_token_cost,
+                  schema: schema31.properties.cost.properties.llm.properties.input_token_cost.type,
+                  parentSchema: schema31.properties.cost.properties.llm.properties.input_token_cost,
                   data: data76,
                 };
                 if (vErrors === null) {
@@ -3737,19 +3735,19 @@ function validate20(
                 errors++;
               }
             }
-            if (data73.cache_read_cost !== undefined) {
-              let data77 = data73.cache_read_cost;
+            if (data74.output_token_cost !== undefined) {
+              let data77 = data74.output_token_cost;
               if (typeof data77 == 'number' && isFinite(data77)) {
                 if (data77 < 0 || isNaN(data77)) {
                   const err171 = {
-                    instancePath: instancePath + '/cost/llm/cache_read_cost',
+                    instancePath: instancePath + '/cost/llm/output_token_cost',
                     schemaPath:
-                      '#/properties/cost/properties/llm/properties/cache_read_cost/minimum',
+                      '#/properties/cost/properties/llm/properties/output_token_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.cost.properties.llm.properties.cache_read_cost,
+                      schema31.properties.cost.properties.llm.properties.output_token_cost,
                     data: data77,
                   };
                   if (vErrors === null) {
@@ -3761,12 +3759,13 @@ function validate20(
                 }
               } else {
                 const err172 = {
-                  instancePath: instancePath + '/cost/llm/cache_read_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/cache_read_cost/type',
+                  instancePath: instancePath + '/cost/llm/output_token_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/output_token_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.cache_read_cost.type,
-                  parentSchema: schema31.properties.cost.properties.llm.properties.cache_read_cost,
+                  schema: schema31.properties.cost.properties.llm.properties.output_token_cost.type,
+                  parentSchema:
+                    schema31.properties.cost.properties.llm.properties.output_token_cost,
                   data: data77,
                 };
                 if (vErrors === null) {
@@ -3777,19 +3776,19 @@ function validate20(
                 errors++;
               }
             }
-            if (data73.cache_write_cost !== undefined) {
-              let data78 = data73.cache_write_cost;
+            if (data74.cache_read_cost !== undefined) {
+              let data78 = data74.cache_read_cost;
               if (typeof data78 == 'number' && isFinite(data78)) {
                 if (data78 < 0 || isNaN(data78)) {
                   const err173 = {
-                    instancePath: instancePath + '/cost/llm/cache_write_cost',
+                    instancePath: instancePath + '/cost/llm/cache_read_cost',
                     schemaPath:
-                      '#/properties/cost/properties/llm/properties/cache_write_cost/minimum',
+                      '#/properties/cost/properties/llm/properties/cache_read_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
                     parentSchema:
-                      schema31.properties.cost.properties.llm.properties.cache_write_cost,
+                      schema31.properties.cost.properties.llm.properties.cache_read_cost,
                     data: data78,
                   };
                   if (vErrors === null) {
@@ -3801,12 +3800,12 @@ function validate20(
                 }
               } else {
                 const err174 = {
-                  instancePath: instancePath + '/cost/llm/cache_write_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/cache_write_cost/type',
+                  instancePath: instancePath + '/cost/llm/cache_read_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/cache_read_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.cache_write_cost.type,
-                  parentSchema: schema31.properties.cost.properties.llm.properties.cache_write_cost,
+                  schema: schema31.properties.cost.properties.llm.properties.cache_read_cost.type,
+                  parentSchema: schema31.properties.cost.properties.llm.properties.cache_read_cost,
                   data: data78,
                 };
                 if (vErrors === null) {
@@ -3817,18 +3816,19 @@ function validate20(
                 errors++;
               }
             }
-            if (data73.reasoning_cost !== undefined) {
-              let data79 = data73.reasoning_cost;
+            if (data74.cache_write_cost !== undefined) {
+              let data79 = data74.cache_write_cost;
               if (typeof data79 == 'number' && isFinite(data79)) {
                 if (data79 < 0 || isNaN(data79)) {
                   const err175 = {
-                    instancePath: instancePath + '/cost/llm/reasoning_cost',
+                    instancePath: instancePath + '/cost/llm/cache_write_cost',
                     schemaPath:
-                      '#/properties/cost/properties/llm/properties/reasoning_cost/minimum',
+                      '#/properties/cost/properties/llm/properties/cache_write_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema: schema31.properties.cost.properties.llm.properties.reasoning_cost,
+                    parentSchema:
+                      schema31.properties.cost.properties.llm.properties.cache_write_cost,
                     data: data79,
                   };
                   if (vErrors === null) {
@@ -3840,12 +3840,12 @@ function validate20(
                 }
               } else {
                 const err176 = {
-                  instancePath: instancePath + '/cost/llm/reasoning_cost',
-                  schemaPath: '#/properties/cost/properties/llm/properties/reasoning_cost/type',
+                  instancePath: instancePath + '/cost/llm/cache_write_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/cache_write_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.llm.properties.reasoning_cost.type,
-                  parentSchema: schema31.properties.cost.properties.llm.properties.reasoning_cost,
+                  schema: schema31.properties.cost.properties.llm.properties.cache_write_cost.type,
+                  parentSchema: schema31.properties.cost.properties.llm.properties.cache_write_cost,
                   data: data79,
                 };
                 if (vErrors === null) {
@@ -3856,96 +3856,97 @@ function validate20(
                 errors++;
               }
             }
+            if (data74.reasoning_cost !== undefined) {
+              let data80 = data74.reasoning_cost;
+              if (typeof data80 == 'number' && isFinite(data80)) {
+                if (data80 < 0 || isNaN(data80)) {
+                  const err177 = {
+                    instancePath: instancePath + '/cost/llm/reasoning_cost',
+                    schemaPath:
+                      '#/properties/cost/properties/llm/properties/reasoning_cost/minimum',
+                    keyword: 'minimum',
+                    params: { comparison: '>=', limit: 0 },
+                    schema: 0,
+                    parentSchema: schema31.properties.cost.properties.llm.properties.reasoning_cost,
+                    data: data80,
+                  };
+                  if (vErrors === null) {
+                    vErrors = [err177];
+                  } else {
+                    vErrors.push(err177);
+                  }
+                  errors++;
+                }
+              } else {
+                const err178 = {
+                  instancePath: instancePath + '/cost/llm/reasoning_cost',
+                  schemaPath: '#/properties/cost/properties/llm/properties/reasoning_cost/type',
+                  keyword: 'type',
+                  params: { type: 'number' },
+                  schema: schema31.properties.cost.properties.llm.properties.reasoning_cost.type,
+                  parentSchema: schema31.properties.cost.properties.llm.properties.reasoning_cost,
+                  data: data80,
+                };
+                if (vErrors === null) {
+                  vErrors = [err178];
+                } else {
+                  vErrors.push(err178);
+                }
+                errors++;
+              }
+            }
           } else {
-            const err177 = {
+            const err179 = {
               instancePath: instancePath + '/cost/llm',
               schemaPath: '#/properties/cost/properties/llm/type',
               keyword: 'type',
               params: { type: 'object' },
               schema: schema31.properties.cost.properties.llm.type,
               parentSchema: schema31.properties.cost.properties.llm,
-              data: data73,
+              data: data74,
             };
             if (vErrors === null) {
-              vErrors = [err177];
+              vErrors = [err179];
             } else {
-              vErrors.push(err177);
+              vErrors.push(err179);
             }
             errors++;
           }
         }
-        if (data70.tool !== undefined) {
-          let data80 = data70.tool;
-          if (data80 && typeof data80 == 'object' && !Array.isArray(data80)) {
-            if (Object.keys(data80).length < 1) {
-              const err178 = {
+        if (data71.tool !== undefined) {
+          let data81 = data71.tool;
+          if (data81 && typeof data81 == 'object' && !Array.isArray(data81)) {
+            if (Object.keys(data81).length < 1) {
+              const err180 = {
                 instancePath: instancePath + '/cost/tool',
                 schemaPath: '#/properties/cost/properties/tool/minProperties',
                 keyword: 'minProperties',
                 params: { limit: 1 },
                 schema: 1,
                 parentSchema: schema31.properties.cost.properties.tool,
-                data: data80,
+                data: data81,
               };
               if (vErrors === null) {
-                vErrors = [err178];
+                vErrors = [err180];
               } else {
-                vErrors.push(err178);
+                vErrors.push(err180);
               }
               errors++;
             }
-            for (const key15 in data80) {
+            for (const key15 in data81) {
               if (!(
                 key15 === 'type' ||
                 key15 === 'call_cost' ||
                 key15 === 'sandbox_cost' ||
                 pattern9.test(key15)
               )) {
-                const err179 = {
+                const err181 = {
                   instancePath: instancePath + '/cost/tool',
                   schemaPath: '#/properties/cost/properties/tool/additionalProperties',
                   keyword: 'additionalProperties',
                   params: { additionalProperty: key15 },
                   schema: false,
                   parentSchema: schema31.properties.cost.properties.tool,
-                  data: data80,
-                };
-                if (vErrors === null) {
-                  vErrors = [err179];
-                } else {
-                  vErrors.push(err179);
-                }
-                errors++;
-              }
-            }
-            if (data80.type !== undefined) {
-              let data81 = data80.type;
-              if (typeof data81 === 'string') {
-                if (func2(data81) < 1) {
-                  const err180 = {
-                    instancePath: instancePath + '/cost/tool/type',
-                    schemaPath: '#/properties/cost/properties/tool/properties/type/minLength',
-                    keyword: 'minLength',
-                    params: { limit: 1 },
-                    schema: 1,
-                    parentSchema: schema31.properties.cost.properties.tool.properties.type,
-                    data: data81,
-                  };
-                  if (vErrors === null) {
-                    vErrors = [err180];
-                  } else {
-                    vErrors.push(err180);
-                  }
-                  errors++;
-                }
-              } else {
-                const err181 = {
-                  instancePath: instancePath + '/cost/tool/type',
-                  schemaPath: '#/properties/cost/properties/tool/properties/type/type',
-                  keyword: 'type',
-                  params: { type: 'string' },
-                  schema: schema31.properties.cost.properties.tool.properties.type.type,
-                  parentSchema: schema31.properties.cost.properties.tool.properties.type,
                   data: data81,
                 };
                 if (vErrors === null) {
@@ -3956,17 +3957,17 @@ function validate20(
                 errors++;
               }
             }
-            if (data80.call_cost !== undefined) {
-              let data82 = data80.call_cost;
-              if (typeof data82 == 'number' && isFinite(data82)) {
-                if (data82 < 0 || isNaN(data82)) {
+            if (data81.type !== undefined) {
+              let data82 = data81.type;
+              if (typeof data82 === 'string') {
+                if (func2(data82) < 1) {
                   const err182 = {
-                    instancePath: instancePath + '/cost/tool/call_cost',
-                    schemaPath: '#/properties/cost/properties/tool/properties/call_cost/minimum',
-                    keyword: 'minimum',
-                    params: { comparison: '>=', limit: 0 },
-                    schema: 0,
-                    parentSchema: schema31.properties.cost.properties.tool.properties.call_cost,
+                    instancePath: instancePath + '/cost/tool/type',
+                    schemaPath: '#/properties/cost/properties/tool/properties/type/minLength',
+                    keyword: 'minLength',
+                    params: { limit: 1 },
+                    schema: 1,
+                    parentSchema: schema31.properties.cost.properties.tool.properties.type,
                     data: data82,
                   };
                   if (vErrors === null) {
@@ -3978,12 +3979,12 @@ function validate20(
                 }
               } else {
                 const err183 = {
-                  instancePath: instancePath + '/cost/tool/call_cost',
-                  schemaPath: '#/properties/cost/properties/tool/properties/call_cost/type',
+                  instancePath: instancePath + '/cost/tool/type',
+                  schemaPath: '#/properties/cost/properties/tool/properties/type/type',
                   keyword: 'type',
-                  params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.tool.properties.call_cost.type,
-                  parentSchema: schema31.properties.cost.properties.tool.properties.call_cost,
+                  params: { type: 'string' },
+                  schema: schema31.properties.cost.properties.tool.properties.type.type,
+                  parentSchema: schema31.properties.cost.properties.tool.properties.type,
                   data: data82,
                 };
                 if (vErrors === null) {
@@ -3994,17 +3995,17 @@ function validate20(
                 errors++;
               }
             }
-            if (data80.sandbox_cost !== undefined) {
-              let data83 = data80.sandbox_cost;
+            if (data81.call_cost !== undefined) {
+              let data83 = data81.call_cost;
               if (typeof data83 == 'number' && isFinite(data83)) {
                 if (data83 < 0 || isNaN(data83)) {
                   const err184 = {
-                    instancePath: instancePath + '/cost/tool/sandbox_cost',
-                    schemaPath: '#/properties/cost/properties/tool/properties/sandbox_cost/minimum',
+                    instancePath: instancePath + '/cost/tool/call_cost',
+                    schemaPath: '#/properties/cost/properties/tool/properties/call_cost/minimum',
                     keyword: 'minimum',
                     params: { comparison: '>=', limit: 0 },
                     schema: 0,
-                    parentSchema: schema31.properties.cost.properties.tool.properties.sandbox_cost,
+                    parentSchema: schema31.properties.cost.properties.tool.properties.call_cost,
                     data: data83,
                   };
                   if (vErrors === null) {
@@ -4016,12 +4017,12 @@ function validate20(
                 }
               } else {
                 const err185 = {
-                  instancePath: instancePath + '/cost/tool/sandbox_cost',
-                  schemaPath: '#/properties/cost/properties/tool/properties/sandbox_cost/type',
+                  instancePath: instancePath + '/cost/tool/call_cost',
+                  schemaPath: '#/properties/cost/properties/tool/properties/call_cost/type',
                   keyword: 'type',
                   params: { type: 'number' },
-                  schema: schema31.properties.cost.properties.tool.properties.sandbox_cost.type,
-                  parentSchema: schema31.properties.cost.properties.tool.properties.sandbox_cost,
+                  schema: schema31.properties.cost.properties.tool.properties.call_cost.type,
+                  parentSchema: schema31.properties.cost.properties.tool.properties.call_cost,
                   data: data83,
                 };
                 if (vErrors === null) {
@@ -4032,12 +4033,50 @@ function validate20(
                 errors++;
               }
             }
-            for (const key16 in data80) {
+            if (data81.sandbox_cost !== undefined) {
+              let data84 = data81.sandbox_cost;
+              if (typeof data84 == 'number' && isFinite(data84)) {
+                if (data84 < 0 || isNaN(data84)) {
+                  const err186 = {
+                    instancePath: instancePath + '/cost/tool/sandbox_cost',
+                    schemaPath: '#/properties/cost/properties/tool/properties/sandbox_cost/minimum',
+                    keyword: 'minimum',
+                    params: { comparison: '>=', limit: 0 },
+                    schema: 0,
+                    parentSchema: schema31.properties.cost.properties.tool.properties.sandbox_cost,
+                    data: data84,
+                  };
+                  if (vErrors === null) {
+                    vErrors = [err186];
+                  } else {
+                    vErrors.push(err186);
+                  }
+                  errors++;
+                }
+              } else {
+                const err187 = {
+                  instancePath: instancePath + '/cost/tool/sandbox_cost',
+                  schemaPath: '#/properties/cost/properties/tool/properties/sandbox_cost/type',
+                  keyword: 'type',
+                  params: { type: 'number' },
+                  schema: schema31.properties.cost.properties.tool.properties.sandbox_cost.type,
+                  parentSchema: schema31.properties.cost.properties.tool.properties.sandbox_cost,
+                  data: data84,
+                };
+                if (vErrors === null) {
+                  vErrors = [err187];
+                } else {
+                  vErrors.push(err187);
+                }
+                errors++;
+              }
+            }
+            for (const key16 in data81) {
               if (pattern9.test(key16)) {
-                let data84 = data80[key16];
-                if (typeof data84 == 'number' && isFinite(data84)) {
-                  if (data84 < 0 || isNaN(data84)) {
-                    const err186 = {
+                let data85 = data81[key16];
+                if (typeof data85 == 'number' && isFinite(data85)) {
+                  if (data85 < 0 || isNaN(data85)) {
+                    const err188 = {
                       instancePath:
                         instancePath +
                         '/cost/tool/' +
@@ -4051,17 +4090,17 @@ function validate20(
                         schema31.properties.cost.properties.tool.patternProperties[
                           '^x_[a-z0-9_]+$'
                         ],
-                      data: data84,
+                      data: data85,
                     };
                     if (vErrors === null) {
-                      vErrors = [err186];
+                      vErrors = [err188];
                     } else {
-                      vErrors.push(err186);
+                      vErrors.push(err188);
                     }
                     errors++;
                   }
                 } else {
-                  const err187 = {
+                  const err189 = {
                     instancePath:
                       instancePath + '/cost/tool/' + key16.replace(/~/g, '~0').replace(/\//g, '~1'),
                     schemaPath:
@@ -4073,64 +4112,26 @@ function validate20(
                         .type,
                     parentSchema:
                       schema31.properties.cost.properties.tool.patternProperties['^x_[a-z0-9_]+$'],
-                    data: data84,
+                    data: data85,
                   };
                   if (vErrors === null) {
-                    vErrors = [err187];
+                    vErrors = [err189];
                   } else {
-                    vErrors.push(err187);
+                    vErrors.push(err189);
                   }
                   errors++;
                 }
               }
             }
           } else {
-            const err188 = {
+            const err190 = {
               instancePath: instancePath + '/cost/tool',
               schemaPath: '#/properties/cost/properties/tool/type',
               keyword: 'type',
               params: { type: 'object' },
               schema: schema31.properties.cost.properties.tool.type,
               parentSchema: schema31.properties.cost.properties.tool,
-              data: data80,
-            };
-            if (vErrors === null) {
-              vErrors = [err188];
-            } else {
-              vErrors.push(err188);
-            }
-            errors++;
-          }
-        }
-        if (data70.original_cost !== undefined) {
-          let data85 = data70.original_cost;
-          if (typeof data85 == 'number' && isFinite(data85)) {
-            if (data85 < 0 || isNaN(data85)) {
-              const err189 = {
-                instancePath: instancePath + '/cost/original_cost',
-                schemaPath: '#/properties/cost/properties/original_cost/minimum',
-                keyword: 'minimum',
-                params: { comparison: '>=', limit: 0 },
-                schema: 0,
-                parentSchema: schema31.properties.cost.properties.original_cost,
-                data: data85,
-              };
-              if (vErrors === null) {
-                vErrors = [err189];
-              } else {
-                vErrors.push(err189);
-              }
-              errors++;
-            }
-          } else {
-            const err190 = {
-              instancePath: instancePath + '/cost/original_cost',
-              schemaPath: '#/properties/cost/properties/original_cost/type',
-              keyword: 'type',
-              params: { type: 'number' },
-              schema: schema31.properties.cost.properties.original_cost.type,
-              parentSchema: schema31.properties.cost.properties.original_cost,
-              data: data85,
+              data: data81,
             };
             if (vErrors === null) {
               vErrors = [err190];
@@ -4140,17 +4141,17 @@ function validate20(
             errors++;
           }
         }
-        if (data70.discount_amount !== undefined) {
-          let data86 = data70.discount_amount;
+        if (data71.original_cost !== undefined) {
+          let data86 = data71.original_cost;
           if (typeof data86 == 'number' && isFinite(data86)) {
             if (data86 < 0 || isNaN(data86)) {
               const err191 = {
-                instancePath: instancePath + '/cost/discount_amount',
-                schemaPath: '#/properties/cost/properties/discount_amount/minimum',
+                instancePath: instancePath + '/cost/original_cost',
+                schemaPath: '#/properties/cost/properties/original_cost/minimum',
                 keyword: 'minimum',
                 params: { comparison: '>=', limit: 0 },
                 schema: 0,
-                parentSchema: schema31.properties.cost.properties.discount_amount,
+                parentSchema: schema31.properties.cost.properties.original_cost,
                 data: data86,
               };
               if (vErrors === null) {
@@ -4162,12 +4163,12 @@ function validate20(
             }
           } else {
             const err192 = {
-              instancePath: instancePath + '/cost/discount_amount',
-              schemaPath: '#/properties/cost/properties/discount_amount/type',
+              instancePath: instancePath + '/cost/original_cost',
+              schemaPath: '#/properties/cost/properties/original_cost/type',
               keyword: 'type',
               params: { type: 'number' },
-              schema: schema31.properties.cost.properties.discount_amount.type,
-              parentSchema: schema31.properties.cost.properties.discount_amount,
+              schema: schema31.properties.cost.properties.original_cost.type,
+              parentSchema: schema31.properties.cost.properties.original_cost,
               data: data86,
             };
             if (vErrors === null) {
@@ -4178,17 +4179,17 @@ function validate20(
             errors++;
           }
         }
-        if (data70.discount_percent !== undefined) {
-          let data87 = data70.discount_percent;
+        if (data71.discount_amount !== undefined) {
+          let data87 = data71.discount_amount;
           if (typeof data87 == 'number' && isFinite(data87)) {
-            if (data87 > 100 || isNaN(data87)) {
+            if (data87 < 0 || isNaN(data87)) {
               const err193 = {
-                instancePath: instancePath + '/cost/discount_percent',
-                schemaPath: '#/properties/cost/properties/discount_percent/maximum',
-                keyword: 'maximum',
-                params: { comparison: '<=', limit: 100 },
-                schema: 100,
-                parentSchema: schema31.properties.cost.properties.discount_percent,
+                instancePath: instancePath + '/cost/discount_amount',
+                schemaPath: '#/properties/cost/properties/discount_amount/minimum',
+                keyword: 'minimum',
+                params: { comparison: '>=', limit: 0 },
+                schema: 0,
+                parentSchema: schema31.properties.cost.properties.discount_amount,
                 data: data87,
               };
               if (vErrors === null) {
@@ -4198,61 +4199,99 @@ function validate20(
               }
               errors++;
             }
-            if (data87 < 0 || isNaN(data87)) {
-              const err194 = {
+          } else {
+            const err194 = {
+              instancePath: instancePath + '/cost/discount_amount',
+              schemaPath: '#/properties/cost/properties/discount_amount/type',
+              keyword: 'type',
+              params: { type: 'number' },
+              schema: schema31.properties.cost.properties.discount_amount.type,
+              parentSchema: schema31.properties.cost.properties.discount_amount,
+              data: data87,
+            };
+            if (vErrors === null) {
+              vErrors = [err194];
+            } else {
+              vErrors.push(err194);
+            }
+            errors++;
+          }
+        }
+        if (data71.discount_percent !== undefined) {
+          let data88 = data71.discount_percent;
+          if (typeof data88 == 'number' && isFinite(data88)) {
+            if (data88 > 100 || isNaN(data88)) {
+              const err195 = {
+                instancePath: instancePath + '/cost/discount_percent',
+                schemaPath: '#/properties/cost/properties/discount_percent/maximum',
+                keyword: 'maximum',
+                params: { comparison: '<=', limit: 100 },
+                schema: 100,
+                parentSchema: schema31.properties.cost.properties.discount_percent,
+                data: data88,
+              };
+              if (vErrors === null) {
+                vErrors = [err195];
+              } else {
+                vErrors.push(err195);
+              }
+              errors++;
+            }
+            if (data88 < 0 || isNaN(data88)) {
+              const err196 = {
                 instancePath: instancePath + '/cost/discount_percent',
                 schemaPath: '#/properties/cost/properties/discount_percent/minimum',
                 keyword: 'minimum',
                 params: { comparison: '>=', limit: 0 },
                 schema: 0,
                 parentSchema: schema31.properties.cost.properties.discount_percent,
-                data: data87,
+                data: data88,
               };
               if (vErrors === null) {
-                vErrors = [err194];
+                vErrors = [err196];
               } else {
-                vErrors.push(err194);
+                vErrors.push(err196);
               }
               errors++;
             }
           } else {
-            const err195 = {
+            const err197 = {
               instancePath: instancePath + '/cost/discount_percent',
               schemaPath: '#/properties/cost/properties/discount_percent/type',
               keyword: 'type',
               params: { type: 'number' },
               schema: schema31.properties.cost.properties.discount_percent.type,
               parentSchema: schema31.properties.cost.properties.discount_percent,
-              data: data87,
+              data: data88,
             };
             if (vErrors === null) {
-              vErrors = [err195];
+              vErrors = [err197];
             } else {
-              vErrors.push(err195);
+              vErrors.push(err197);
             }
             errors++;
           }
         }
       } else {
-        const err196 = {
+        const err198 = {
           instancePath: instancePath + '/cost',
           schemaPath: '#/properties/cost/type',
           keyword: 'type',
           params: { type: 'object' },
           schema: schema31.properties.cost.type,
           parentSchema: schema31.properties.cost,
-          data: data70,
+          data: data71,
         };
         if (vErrors === null) {
-          vErrors = [err196];
+          vErrors = [err198];
         } else {
-          vErrors.push(err196);
+          vErrors.push(err198);
         }
         errors++;
       }
     }
   } else {
-    const err197 = {
+    const err199 = {
       instancePath,
       schemaPath: '#/type',
       keyword: 'type',
@@ -4262,9 +4301,9 @@ function validate20(
       data,
     };
     if (vErrors === null) {
-      vErrors = [err197];
+      vErrors = [err199];
     } else {
-      vErrors.push(err197);
+      vErrors.push(err199);
     }
     errors++;
   }

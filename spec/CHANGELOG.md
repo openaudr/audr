@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the specification adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 A published version is immutable; a defect is corrected by a new version.
 
+## [Unreleased]
+
+### Added
+
+- `resource.provider_request_id`, an optional identifier the serving provider
+  assigned to the operation, such as a message, generation or request id, copied
+  verbatim from its response so that a record can be reconciled against the
+  provider's usage export or invoice.
+
 ## [1.1.0] - 2026-10-12
 
 ### Added

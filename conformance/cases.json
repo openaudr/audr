@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.1.0",
+  "spec_version": "1.2.0",
   "schema": "../spec/audr.schema.json",
   "description": "Shared conformance fixtures. Every AUDR emitter and sink SHOULD reproduce these outcomes.",
   "cases": [
@@ -104,6 +104,12 @@
       "expect": "valid",
       "rule": "3.4.7",
       "note": "A tool from a named source carries that source in resource.namespace."
+    },
+    {
+      "file": "valid/provider-request-id.json",
+      "expect": "valid",
+      "rule": "3.4.7",
+      "note": "provider_request_id carries the provider's own identifier for reconciliation."
     },
     {
       "file": "invalid/missing-spec-version.json",
@@ -254,6 +260,12 @@
       "expect": "invalid",
       "rule": "3.4.9",
       "note": "feature_id must not be empty when present."
+    },
+    {
+      "file": "invalid/empty-provider-request-id.json",
+      "expect": "invalid",
+      "rule": "3.4.7",
+      "note": "provider_request_id must not be empty when present."
     }
   ]
 }
