@@ -80,6 +80,9 @@ jobs:
             sinks/lago/typescript:
               - *core
               - "sinks/lago/typescript/**"
+            sinks/openmeter/typescript:
+              - *core
+              - "sinks/openmeter/typescript/**"
             sinks/stigg/typescript:
               - *core
               - "sinks/stigg/typescript/**"

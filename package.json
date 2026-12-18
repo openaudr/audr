@@ -12,6 +12,7 @@
     "adapters/mastra/typescript",
     "sinks/chargebee/typescript",
     "sinks/lago/typescript",
+    "sinks/openmeter/typescript",
     "sinks/stigg/typescript"
   ],
   "devDependencies": {
