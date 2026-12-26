@@ -58,10 +58,10 @@
     "@openaudr/audr": "^0.2.0"
   },
   "devDependencies": {
-    "@mastra/core": "1.62.0",
-    "@mastra/observability": "1.17.2",
+    "@mastra/core": "1.91.0",
+    "@mastra/observability": "1.25.3",
     "@openaudr/audr": "^0.2.0",
-    "ai": "6.0.283",
+    "ai": "7.1.20",
     "zod": "^4.6.4"
   },
   "publishConfig": {
